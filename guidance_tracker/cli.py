@@ -3,11 +3,14 @@
   python -m guidance_tracker update            # every company in coverage.json
   python -m guidance_tracker update MSFT BE    # just these
   python -m guidance_tracker add NVDA          # add to coverage and analyze its latest call
+  python -m guidance_tracker search "MSFT 10-K"               # search all SEC filings
+  python -m guidance_tracker search "capex" --forms 8-K --since 2026-01-01
   python -m guidance_tracker run ...           # one-off run on local files (see README)
 """
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -42,6 +45,39 @@ def cmd_add(a):
         entry = add_company(t)
         print(f"{entry['ticker']}: in coverage as {entry['company']}")
         print(update_company(entry, force=a.force, model=a.model))
+
+
+def cmd_search(a):
+    from . import edgar
+    from .search import parse_query, search_filings
+    parsed = parse_query(a.query)
+    ticker = parsed["ticker"]
+    forms = [f.strip().upper() for f in a.forms.split(",")] if a.forms else (parsed["forms"] or None)
+    ciks = [c.strip() for c in a.ciks.split(",")] if a.ciks else None
+    if ticker and not ciks:
+        try:
+            ciks = [str(edgar.lookup(ticker)["cik"])]
+        except ValueError as e:
+            sys.exit(str(e))
+    results = search_filings(parsed["text"], forms=forms, since=a.since or parsed["since"],
+                              until=a.until or parsed["until"], ciks=ciks, page=a.page,
+                              fetch_snippets=not a.no_snippets)
+    if a.out:
+        Path(a.out).write_text(json.dumps({
+            "query": a.query, "forms": forms, "since": a.since or parsed["since"],
+            "until": a.until or parsed["until"], "ciks": ciks, "page": a.page, "results": results,
+        }, indent=2) + "\n")
+        print(f"{len(results)} results -> {a.out}")
+        return
+    if not results:
+        print("No filings matched.")
+        return
+    print(f"{'TICKER':7} {'FORM':8} {'FILED':10} COMPANY")
+    for r in results:
+        print(f"{r['ticker'] or '':7} {r['form'] or '':8} {r['filed'] or '':10} {r['company']}")
+        if r["snippet"]:
+            print(f"    …{r['snippet']}…")
+        print(f"    {r['doc_url']}")
 
 
 def cmd_run(a):
@@ -79,6 +115,17 @@ def main(argv=None):
     ad.add_argument("--force", action="store_true")
     ad.add_argument("--model", default=DEFAULT_MODEL)
     ad.set_defaults(func=cmd_add)
+
+    s = sub.add_parser("search", help="Search SEC filings across every US public company")
+    s.add_argument("query", help='e.g. "MSFT 10-K", "NVDA 8-K since 2026-01-01", or a free-text phrase')
+    s.add_argument("--forms", help="Comma-separated form types, e.g. 8-K,10-K")
+    s.add_argument("--since", help="YYYY-MM-DD")
+    s.add_argument("--until", help="YYYY-MM-DD")
+    s.add_argument("--ciks", help="Comma-separated CIKs to restrict to")
+    s.add_argument("--page", type=int, default=0)
+    s.add_argument("--no-snippets", action="store_true", help="Skip fetching match snippets (faster)")
+    s.add_argument("--out", help="Write JSON results to this file instead of printing a table")
+    s.set_defaults(func=cmd_search)
 
     r = sub.add_parser("run", help="One-off: analyze local files and write a one-page brief")
     r.add_argument("ticker")

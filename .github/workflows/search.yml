@@ -1,0 +1,64 @@
+name: Search SEC filings
+
+# EDGAR full-text search (efts.sec.gov) has no CORS headers, so the site can't call it directly
+# from a browser (see STATUS.md, Phase 0). This runs the search server-side and writes the result
+# to a shared, overwritten scratch file the site reads back, the same way "Analyze any company"
+# already dispatches update.yml and reads back docs/data/*.json. Like that flow, it needs the
+# owner's GitHub token -- it's not a free-standing public search API.
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: 'Query, e.g. "MSFT 10-K" or "capex"'
+        required: true
+      forms:
+        description: "Comma-separated form types, e.g. 8-K,10-K (blank = any)"
+        required: false
+        default: ""
+      since:
+        description: "YYYY-MM-DD (blank = no lower bound)"
+        required: false
+        default: ""
+      until:
+        description: "YYYY-MM-DD (blank = no upper bound)"
+        required: false
+        default: ""
+      page:
+        description: "0-based page of 100 results"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: search-result
+  cancel-in-progress: true
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run search
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: |
+          python -m guidance_tracker search "${{ github.event.inputs.query }}" \
+            ${{ github.event.inputs.forms != '' && format('--forms {0}', github.event.inputs.forms) || '' }} \
+            ${{ github.event.inputs.since != '' && format('--since {0}', github.event.inputs.since) || '' }} \
+            ${{ github.event.inputs.until != '' && format('--until {0}', github.event.inputs.until) || '' }} \
+            --page "${{ github.event.inputs.page }}" \
+            --out docs/data/search_result.json
+      - name: Commit result
+        run: |
+          git config user.name "earnings-tracker-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/search_result.json
+          git diff --cached --quiet || (git commit -m "Search result: ${{ github.event.inputs.query }}" && git pull --rebase && git push)
