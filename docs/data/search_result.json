@@ -1,9 +1,6 @@
 {
-  "query": "",
-  "forms": null,
-  "since": null,
-  "until": null,
-  "ciks": null,
-  "page": 0,
-  "results": []
+  "parsed": {"tickers": [], "forms": [], "since": null, "until": null, "intent": "unified", "text": ""},
+  "filings": [],
+  "transcripts": [],
+  "latest_calls": []
 }

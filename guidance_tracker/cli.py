@@ -95,6 +95,29 @@ def cmd_transcripts(a):
             print(f"{ticker}: no transcripts found on FMP")
 
 
+def cmd_ask(a):
+    from . import edgar
+    from .query import run_query
+    known_tickers = {row["ticker"].upper() for row in edgar._tickers().values()}
+    result = run_query(a.query, known_tickers=known_tickers, llm_fallback=not a.no_llm_fallback)
+    if a.out:
+        Path(a.out).write_text(json.dumps(result, indent=2, default=str) + "\n")
+        print(f"query -> {a.out}")
+        return
+    parsed = result["parsed"]
+    print(f"intent={parsed['intent']} tickers={parsed['tickers']} forms={parsed['forms']}")
+    for c in result["latest_calls"]:
+        filing = c.get("filing")
+        print(f"{c['ticker']}: 8-K {filing['filing_date'] if filing else '(none)'}"
+              f" {('error: ' + c['filing_error']) if c.get('filing_error') else ''}")
+        t = c.get("transcript")
+        print(f"    transcript: {t['quarter'] + ' ' + (t['source_url'] or '') if t else 'not indexed'}")
+    for r in result["filings"]:
+        print(f"[filing] {r['ticker'] or ''} {r['form']} {r['filed']} {r['company']}")
+    for h in result["transcripts"]:
+        print(f"[call]   {h['ticker']} {h['quarter']} …{h['snippet']}…")
+
+
 def cmd_run(a):
     from .brief import render
     from .extract import extract_with_llm, load_fixture
@@ -146,6 +169,12 @@ def main(argv=None):
     t.add_argument("tickers", nargs="+")
     t.add_argument("--force", action="store_true", help="Re-ingest even if already indexed")
     t.set_defaults(func=cmd_transcripts)
+
+    k = sub.add_parser("ask", help="Natural-language search over filings and earnings calls")
+    k.add_argument("query", help='e.g. "most recent earnings calls for COST, BE, and GOOGL"')
+    k.add_argument("--no-llm-fallback", action="store_true", help="Never use the cheap-LLM fallback")
+    k.add_argument("--out", help="Write JSON results to this file instead of printing")
+    k.set_defaults(func=cmd_ask)
 
     r = sub.add_parser("run", help="One-off: analyze local files and write a one-page brief")
     r.add_argument("ticker")

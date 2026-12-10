@@ -79,6 +79,24 @@ def ingest(ticker: str, company: str = "", cik: int | None = None, *, force: boo
         conn.close()
 
 
+def latest_transcript(ticker: str, db_path: Path = DB_PATH) -> dict | None:
+    """Metadata for the most recent indexed call for ticker -- no snippet needed since there's
+    no search query to snippet against, but still never the body column."""
+    if not Path(db_path).exists():
+        return None
+    conn = _connect(db_path)
+    try:
+        row = conn.execute(
+            "SELECT ticker, company, quarter, call_date, source_url FROM transcripts "
+            "WHERE ticker = ? ORDER BY call_date DESC LIMIT 1", (ticker.upper(),)).fetchone()
+        if not row:
+            return None
+        return {"ticker": row[0], "company": row[1], "quarter": row[2], "call_date": row[3],
+                "source_url": row[4]}
+    finally:
+        conn.close()
+
+
 def search_transcripts(query: str, tickers: list[str] | None = None, limit: int = 20,
                         db_path: Path = DB_PATH) -> list[dict]:
     """Search indexed transcripts. Every hit has a <=SNIPPET_WORDS-word snippet and a source_url --
