@@ -5,6 +5,7 @@
   python -m guidance_tracker add NVDA          # add to coverage and analyze its latest call
   python -m guidance_tracker search "MSFT 10-K"               # search all SEC filings
   python -m guidance_tracker search "capex" --forms 8-K --since 2026-01-01
+  python -m guidance_tracker transcripts COST BE GOOGL        # index earnings-call transcripts (needs FMP_API_KEY)
   python -m guidance_tracker run ...           # one-off run on local files (see README)
 """
 from __future__ import annotations
@@ -80,6 +81,20 @@ def cmd_search(a):
         print(f"    {r['doc_url']}")
 
 
+def cmd_transcripts(a):
+    from . import index
+    for ticker in a.tickers:
+        ticker = ticker.upper()
+        was_ingested = index.is_ingested(ticker)
+        added = index.ingest(ticker, force=a.force)
+        if added:
+            print(f"{ticker}: indexed {added} transcript(s)")
+        elif was_ingested and not a.force:
+            print(f"{ticker}: already indexed (use --force to re-ingest)")
+        else:
+            print(f"{ticker}: no transcripts found on FMP")
+
+
 def cmd_run(a):
     from .brief import render
     from .extract import extract_with_llm, load_fixture
@@ -126,6 +141,11 @@ def main(argv=None):
     s.add_argument("--no-snippets", action="store_true", help="Skip fetching match snippets (faster)")
     s.add_argument("--out", help="Write JSON results to this file instead of printing a table")
     s.set_defaults(func=cmd_search)
+
+    t = sub.add_parser("transcripts", help="Index earnings-call transcripts for search (needs FMP_API_KEY)")
+    t.add_argument("tickers", nargs="+")
+    t.add_argument("--force", action="store_true", help="Re-ingest even if already indexed")
+    t.set_defaults(func=cmd_transcripts)
 
     r = sub.add_parser("run", help="One-off: analyze local files and write a one-page brief")
     r.add_argument("ticker")
