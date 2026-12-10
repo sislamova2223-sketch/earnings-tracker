@@ -1,81 +1,71 @@
-# Status — Phase 2: FMP transcript index
+# Status — Phase 3: NL query bar unifying filings + transcripts
 
 ## What shipped
 
-- **`guidance_tracker/transcripts_fmp.py`** — a thin client for FMP's three transcript endpoints
-  (`earning-call-transcript-dates`, `earning-call-transcript`, `earning-call-transcript-latest`),
-  confirmed live against FMP's own docs in Phase 0. `FMP_API_KEY` is read from the environment and
-  the client fails loudly (`FMPError`) if it's missing, rather than silently skipping transcripts.
-  Requests are paced conservatively (0.25s between calls — well under FMP's lowest paid-tier limit
-  of 300 req/min) with retry/backoff on `429`, the same shape as `edgar.py`'s SEC client, and a
-  clear error on `401`/`402`/`403` in case transcript data specifically is gated above whatever plan
-  is in use.
-- **`guidance_tracker/index.py`** — a SQLite FTS5 index at `docs/data/transcripts.db` with columns
-  `(ticker, company, cik, quarter, call_date, speaker, body, source_url)`. `ingest(ticker)` pulls
-  every available transcript for a ticker via FMP and stores the full text *locally, for search
-  only*. On-demand and permanent: a ticker that's already been ingested (even if FMP had nothing to
-  index) is skipped on later calls unless `force=True`, so nothing re-hits FMP on every search.
-  `search_transcripts(query, tickers=None, limit=20)` is the only way out of this database, and it
-  is built so the full `body` column can **never** leave it: the query only ever selects a snippet
-  from SQLite FTS5's own `snippet()` function, hard-capped at `SNIPPET_WORDS=25` tokens, plus
-  `source_url` — no caller, CLI output, or committed JSON can leak full transcript text, because
-  nothing in this module ever selects `body` for output.
-- **`source_url`**: FMP's transcript response has no canonical external URL for a given call (it's
-  `{symbol, quarter, year, date, content}`, confirmed via FMP's own docs), so `source_url` points to
-  the exact FMP `stable/earning-call-transcript?symbol=...&year=...&quarter=...` endpoint the text
-  came from — a real, correct, dereferenceable source, rather than a guessed third-party publisher
-  URL that might not exist for an arbitrary ticker.
-- **CLI**: `python -m guidance_tracker transcripts COST BE GOOGL [--force]` ingests each ticker and
-  reports rows indexed / already-indexed / none-found. Transcript *search* isn't wired into the CLI
-  yet — per the assignment, that's explicitly Phase 3's job (`query.py` routing to
-  `search_transcripts`), so it isn't duplicated here.
-- **Tests** (`tests/test_transcripts_fmp.py` + `tests/test_index.py`, 18 new tests, all offline):
-  FMP client response parsing from fixtures, the missing-key failure, retry-then-succeed and
-  give-up-after-retries on `429`, ingest adding rows and becoming permanent, idempotency (a second
-  `ingest()` call never touches the fake FMP client again), ticker filtering, and — the specific
-  copyright-boundary tests the assignment calls for — `"body" not in hit` on every search result,
-  and the snippet word count never exceeding `SNIPPET_WORDS`.
+- **`guidance_tracker/query.py`** — deterministic-first NL routing:
+  - `parse(text, known_tickers=None)` extracts tickers, form types, "since/after"/"until/before"
+    dates, and an intent (`latest_call` / `filing` / `transcript` / `unified`), all with plain
+    regex — no network. With `known_tickers` (the real SEC ticker set) it validates candidates
+    properly; without it, it falls back to an ALL-CAPS heuristic for quick offline use.
+  - `run_query(text, ...)` routes to `search_filings` (Phase 1) and/or `search_transcripts`
+    (Phase 2). `"most recent earnings call(s) for X, Y, Z"` composes, per ticker, the latest 8-K
+    Item 2.02 (reusing `edgar.latest_earnings_8k` — not duplicated) with the latest *indexed*
+    transcript, triggering an on-demand `index.ingest()` first if the ticker hasn't been indexed
+    yet (exactly the "on-demand + cache" behavior Phase 2 described and deferred to this phase).
+  - An **optional cheap-LLM fallback** (`_llm_fallback_parse`) only runs when the deterministic
+    parse found nothing at all to route on. It estimates the call's upper-bound cost from the
+    configured model's published per-token price before calling, and refuses outright — logging
+    why, not silently — if even that estimate would exceed `LLM_RUN_CAP_USD` (default $2.00, read
+    fresh per call, not cached at import). A fallback failure (missing key, rate limit, etc.)
+    never breaks the surrounding query; it's caught and logged.
+  - Factored `extract_date_range()` out of Phase 1's `search.py` so both the CLI's small
+    shorthand parser and this phase's fuller one share one date grammar instead of duplicating it.
+- **`index.latest_transcript(ticker)`** (new) — metadata for a ticker's most recent indexed call
+  (no query to snippet against, so no snippet; still never the `body` column).
+- **CLI**: `python -m guidance_tracker ask "<query>"` — the three example queries from the
+  assignment all route and print correctly; `--out file.json` for machine-readable output,
+  `--no-llm-fallback` to force deterministic-only.
+- **Site**: the Phase 1 filing-search panel became the single unified search box the assignment
+  envisioned — one text input, results interleaved and labeled (`latest call` / `filing` /
+  `call`), still routed through the owner-token Action-dispatch flow per the Phase 0 CORS
+  finding. `search.yml` now runs `ask` instead of `search`, so one Action covers the whole
+  unified query instead of needing a second workflow.
+- **Tests** (`tests/test_query.py`, 15 new): the three required parse cases verbatim from the
+  assignment (multi-ticker + "most recent calls", ticker+form, and a multi-ticker + date-range
+  case), plus free-text/no-signal intent coverage, the offline ticker heuristic, `run_query`
+  orchestration for all three intents with fully injected fakes, and the LLM-fallback cost-cap
+  behavior (skipped-with-log above the cap, never invoked when the deterministic parse already
+  found something).
 
-## A scope note: no site change in this phase
+## A real bug caught while wiring this up
 
-The assignment lists "Site: transcript hits show snippet + link out only" under Phase 2, but also
-says transcript search itself "integrates in Phase 3." Read together, that line is the *constraint*
-on how a transcript hit must ever be rendered (snippet + link, never full text) — which is enforced
-here at the data layer (`search_transcripts` never returns `body`) — not a mandate to add site UI
-for a feature the CLI doesn't expose yet. There's nothing for the site to call: `query.py` (Phase 3)
-is what will route a query to `search_transcripts` and render its hits. Building a transcript-search
-UI now, with no way to reach it, would be scope creep ahead of the phase that owns it. Flagging this
-interpretation explicitly in case it's not what was intended.
+`LLM_RUN_CAP_USD` was read into a module-level constant at import time — so setting the env var
+in a workflow or test after the module was already imported would silently have no effect. Fixed
+by reading `os.environ` fresh inside the cost-check call; caught by a test that sets the env var
+via `monkeypatch` and expects the cap to apply.
 
 ## How to verify
 
 ```
 pip install -r requirements.txt
-python -m pytest -q   # 51 passed (33 from Phases 0-1 + 18 new), no network, no keys
+python -m pytest -q   # 64 passed, no network, no keys
+export SEC_USER_AGENT="Your Name you@example.com"
+python -m guidance_tracker ask "most recent earnings calls for COST, BE, and GOOGL"
+python -m guidance_tracker ask "MSFT 10-K"
+python -m guidance_tracker ask "8-K filings since 2026-01-01 for NVDA and MSFT"
 ```
+All three ran live against real SEC EDGAR data while building this phase (shown in the PR
+description) and route and resolve correctly. The two filing-shaped queries return real filings
+with working links; the "most recent calls" query correctly fetches each ticker's latest 8-K and
+reports "not indexed" for the transcript half, since no `FMP_API_KEY` is configured yet (Phase 2's
+same open item) — that's a real, honest result, not a stub.
 
-The missing-key path is real, not just mocked:
-```
-python -m guidance_tracker transcripts AAPL
-# FMP_API_KEY is not set. Add it as a GitHub repository secret (or export it locally) -- see README.
-```
+Site: open `docs/index.html` — the unified panel renders for everyone; with an owner token, a
+query dispatches `search.yml` (now running `ask`) and renders the labeled, interleaved results
+once the run completes.
 
-**Not yet verified live** — this needs a real `FMP_API_KEY`, which only the account owner can
-create (the assignment calls for a student-plan key as a new GitHub secret). Once it's set:
-```
-export FMP_API_KEY="..."
-python -m guidance_tracker transcripts COST BE GOOGL
-python -c "from guidance_tracker.index import search_transcripts; import json; print(json.dumps(search_transcripts('guidance'), indent=2))"
-ls -la docs/data/transcripts.db   # confirm it's a reasonable size, not full of raw transcript text leaking elsewhere
-git status                       # only transcripts.db changes -- no other file should ever contain full transcript text
-```
-That covers the full Phase 2 acceptance criterion (ingest the three tickers, search a phrase, get
-snippets with working source links, confirm nothing else got full text committed). Saying this
-plainly rather than claiming it's done: the offline test suite exercises the same code paths with
-realistic fixtures, but hasn't touched FMP's real API or real transcript text.
+## Next: Phase 4
 
-## Next: Phase 3
-
-`guidance_tracker/query.py` — deterministic NL parsing (tickers, form types, intent words, date
-ranges) routing to `search_filings` (Phase 1) and `search_transcripts` (this phase), plus the
-unified search box on the site that was deferred from Phase 2 above.
+Wire "Analyze this call" on-click for any 8-K Item 2.02 / earnings-call result surfaced by this
+unified search, reusing the existing owner-token update-pipeline trigger — no change to the daily
+BE/MSFT/GOOGL Action.

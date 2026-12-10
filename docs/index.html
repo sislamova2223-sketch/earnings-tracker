@@ -497,41 +497,59 @@ function fsStatus(text, state) {
 }
 function filingSearchPanelHTML() {
   return `<section class="panel" id="fsearch">
-    <h2>Search SEC filings (all companies)</h2>
-    <p>Full-text search across every US public company's 10-K, 8-K, 10-Q and other EDGAR filings — not
-       just the companies covered above. Try "MSFT 10-K" or a phrase like "capex".</p>
+    <h2>Search SEC filings &amp; earnings calls (any company)</h2>
+    <p>One box over every US public company's EDGAR filings and indexed earnings-call transcripts —
+       not just the companies covered above. Try "MSFT 10-K", "capex", or
+       "most recent earnings calls for COST, BE, and GOOGL".</p>
     <div class="actions">
-      <label for="fs-q" style="flex:2 1 220px">Query<input id="fs-q" placeholder='e.g. "MSFT 10-K" or capex' autocomplete="off"></label>
-      <label for="fs-forms" style="flex:1 1 120px">Forms<input id="fs-forms" placeholder="8-K,10-K"></label>
-      <label for="fs-since" style="flex:1 1 140px">Since<input id="fs-since" type="date"></label>
-      <button class="btn" id="fs-go" style="align-self:flex-end">Search filings</button>
+      <label for="fs-q" style="flex:1 1 320px">Query<input id="fs-q" placeholder='e.g. "most recent earnings calls for COST, BE, and GOOGL"' autocomplete="off"></label>
+      <button class="btn" id="fs-go" style="align-self:flex-end">Search</button>
     </div>
     <div class="status" id="fs-status">${FSEARCH.msg || (tokenGet() ? "" : "Runs for the site owner — EDGAR blocks direct browser search, so this goes through a GitHub Action.")}</div>
     <div class="hits" id="fs-results"></div>
   </section>`;
 }
-function renderFilingResults(result) {
+function renderUnifiedResults(result) {
   const box = $("#fs-results");
   if (!box) return;
-  if (!result.results || !result.results.length) { box.innerHTML = `<div class="empty">No filings matched.</div>`; return; }
-  box.innerHTML = result.results.map(r => `
-    <div class="hit" style="cursor:default">
-      <div><b>${esc(r.ticker || "")}</b> <span class="chip">${esc(r.form || "")}</span> <span class="meta">${esc(r.filed || "")}</span></div>
+  const rows = [];
+  for (const c of result.latest_calls || []) {
+    const f = c.filing;
+    rows.push(`<div class="hit" style="cursor:default">
+      <div><span class="chip">latest call</span> <b>${esc(c.ticker)}</b>${f ? ` <span class="meta">8-K filed ${esc(f.filing_date || "")}</span>` : ""}</div>
+      ${c.filing_error ? `<div class="meta">${esc(c.filing_error)}</div>` : ""}
+      ${c.transcript ? `<div class="meta">${esc(c.transcript.quarter || "")} call indexed — <a href="${esc(c.transcript.source_url)}" target="_blank" rel="noopener">source ↗</a></div>`
+                      : `<div class="meta">Transcript not yet indexed for this ticker.</div>`}
+    </div>`);
+  }
+  for (const r of result.filings || []) {
+    rows.push(`<div class="hit" style="cursor:default">
+      <div><span class="chip">filing</span> <b>${esc(r.ticker || "")}</b> <span class="chip">${esc(r.form || "")}</span> <span class="meta">${esc(r.filed || "")}</span></div>
       <div class="cname">${esc(r.company)}</div>
       ${r.snippet ? `<div class="meta">…${esc(r.snippet)}…</div>` : ""}
       <div class="links"><a href="${esc(r.doc_url)}" target="_blank" rel="noopener">Filing ↗</a>${r.filing_index_url ? ` <a href="${esc(r.filing_index_url)}" target="_blank" rel="noopener">Index ↗</a>` : ""}</div>
-    </div>`).join("");
+    </div>`);
+  }
+  for (const h of result.transcripts || []) {
+    rows.push(`<div class="hit" style="cursor:default">
+      <div><span class="chip">call</span> <b>${esc(h.ticker || "")}</b> <span class="meta">${esc(h.quarter || "")} · ${esc(h.call_date || "")}</span></div>
+      <div class="cname">${esc(h.company || "")}</div>
+      ${h.snippet ? `<div class="meta">…${esc(h.snippet)}…</div>` : ""}
+      <div class="links"><a href="${esc(h.source_url)}" target="_blank" rel="noopener">Source ↗</a></div>
+    </div>`);
+  }
+  box.innerHTML = rows.length ? rows.join("") : `<div class="empty">Nothing matched.</div>`;
 }
-async function searchFilingsLive(query, forms, since) {
+async function searchFilingsLive(query) {
   query = String(query || "").trim();
   if (!query) return;
-  if (!tokenGet()) { openOwner(); fsStatus("Filing search runs through a GitHub Action (EDGAR blocks direct browser search). Add your GitHub access token in Owner settings below to turn it on.", "error"); return; }
+  if (!tokenGet()) { openOwner(); fsStatus("Search runs through a GitHub Action (EDGAR blocks direct browser search). Add your GitHub access token in Owner settings below to turn it on.", "error"); return; }
   if (FSEARCH.state === "running") return;
   FSEARCH.runUrl = "";
   const started = new Date(Date.now() - 5000).toISOString();
   try {
-    fsStatus(`Searching SEC filings for "${esc(query)}"…`, "running");
-    await gh("/actions/workflows/search.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { query, forms: forms || "", since: since || "", until: "", page: "0" } }) });
+    fsStatus(`Searching for "${esc(query)}"…`, "running");
+    await gh("/actions/workflows/search.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { query } }) });
     let run = null;
     for (let i = 0; i < 40; i++) {
       await sleep(i < 3 ? 3000 : 5000);
@@ -539,14 +557,15 @@ async function searchFilingsLive(query, forms, since) {
       run = (runs.workflow_runs || [])[0] || run;
       if (run) FSEARCH.runUrl = run.html_url;
       if (!run) { fsStatus("Waiting for GitHub to start the search job…"); continue; }
-      if (run.status !== "completed") { fsStatus(`Searching EDGAR for "${esc(query)}"… <span class="meta">(usually under a minute)</span>`); continue; }
+      if (run.status !== "completed") { fsStatus(`Searching for "${esc(query)}"… <span class="meta">(usually under a minute)</span>`); continue; }
       break;
     }
     if (!run || run.status !== "completed") throw new Error("The search job is taking longer than usual. Check the log on GitHub.");
     if (run.conclusion !== "success") throw new Error("The search job failed.");
     const result = JSON.parse(await gh("/contents/docs/data/search_result.json?ref=main", { raw: true }));
-    renderFilingResults(result);
-    fsStatus(`${result.results.length} result${result.results.length === 1 ? "" : "s"} for "${esc(query)}".`, "done");
+    renderUnifiedResults(result);
+    const n = (result.latest_calls || []).length + (result.filings || []).length + (result.transcripts || []).length;
+    fsStatus(`${n} result${n === 1 ? "" : "s"} for "${esc(query)}".`, "done");
     FSEARCH.state = "idle";
   } catch (e) {
     fsStatus(`${esc(e.message)}${FSEARCH.runUrl ? ` <a href="${esc(FSEARCH.runUrl)}" target="_blank" rel="noopener">View the job log ↗</a>` : ""}`, "error");
@@ -554,9 +573,9 @@ async function searchFilingsLive(query, forms, since) {
   }
 }
 function wireFilingSearch() {
-  const go = $("#fs-go"), q = $("#fs-q"), forms = $("#fs-forms"), since = $("#fs-since");
+  const go = $("#fs-go"), q = $("#fs-q");
   if (!go || !q) return;
-  const run = () => searchFilingsLive(q.value, forms.value, since.value);
+  const run = () => searchFilingsLive(q.value);
   go.addEventListener("click", run);
   q.addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
 }

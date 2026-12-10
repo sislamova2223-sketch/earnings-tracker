@@ -89,12 +89,10 @@ def snippet_from_text(text: str, query: str, words: int = SNIPPET_WORDS) -> str:
     return ""
 
 
-def parse_query(text: str) -> dict:
-    """Pull a leading ticker, form type(s) and since/until dates out of a short free-text query,
-    e.g. "MSFT 10-K" or "NVDA 8-K since 2026-01-01". Deterministic, no network, no validation
-    against the real ticker list (the caller resolves and validates the ticker via edgar.lookup).
-    Phase 3's query.py does the fuller multi-ticker / intent-word version of this for the NL bar;
-    this is the small subset Phase 1's CLI needs for its own acceptance cases."""
+def extract_date_range(text: str) -> dict:
+    """Pull a "since/after YYYY-MM-DD" and/or "until/before YYYY-MM-DD" out of free text.
+    Returns {"since", "until", "text"} (text has the matched phrases removed). Shared by
+    parse_query here and query.py's fuller NL parser, so the date grammar lives in one place."""
     remaining = text
     since = until = None
     m = re.search(r"\b(?:since|after)\s+(\d{4}-\d{2}-\d{2})\b", remaining, re.I)
@@ -105,6 +103,17 @@ def parse_query(text: str) -> dict:
     if m:
         until = m.group(1)
         remaining = remaining[:m.start()] + remaining[m.end():]
+    return {"since": since, "until": until, "text": remaining}
+
+
+def parse_query(text: str) -> dict:
+    """Pull a leading ticker, form type(s) and since/until dates out of a short free-text query,
+    e.g. "MSFT 10-K" or "NVDA 8-K since 2026-01-01". Deterministic, no network, no validation
+    against the real ticker list (the caller resolves and validates the ticker via edgar.lookup).
+    Phase 3's query.py does the fuller multi-ticker / intent-word version of this for the NL bar;
+    this is the small subset Phase 1's CLI needs for its own acceptance cases."""
+    dates = extract_date_range(text)
+    remaining, since, until = dates["text"], dates["since"], dates["until"]
 
     forms = []
     words = remaining.split()
