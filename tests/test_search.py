@@ -1,5 +1,5 @@
-from guidance_tracker.search import (build_query_params, cik_ticker_map, parse_hit, parse_query,
-                                      search_filings, snippet_from_text)
+from guidance_tracker.search import (build_query_params, cik_ticker_map, is_earnings_release,
+                                      parse_hit, parse_query, search_filings, snippet_from_text)
 
 TICKER_ROWS = {
     "0": {"cik_str": 789019, "ticker": "MSFT", "title": "MICROSOFT CORP"},
@@ -75,6 +75,30 @@ def test_parse_hit_fields():
 def test_parse_hit_unknown_ticker_is_none():
     r = parse_hit(HIT_FIXTURE, cik_ticker_map({}))
     assert r["ticker"] is None and r["cik"] == 789019
+
+
+# ---------- "Analyze this call" routing (Phase 4): is this filing an earnings release? ----------
+def test_is_earnings_release_true_for_8k_with_item_202():
+    assert is_earnings_release({"form": "8-K", "items": ["2.02", "9.01"]}) is True
+
+
+def test_is_earnings_release_false_for_8k_without_item_202():
+    assert is_earnings_release({"form": "8-K", "items": ["8.01", "9.01"]}) is False
+
+
+def test_is_earnings_release_false_for_non_8k_form():
+    assert is_earnings_release({"form": "10-K", "items": ["2.02"]}) is False
+
+
+def test_is_earnings_release_false_when_items_missing():
+    assert is_earnings_release({"form": "8-K"}) is False
+
+
+def test_parse_hit_exposes_8k_items_for_analyze_routing():
+    hit = dict(HIT_FIXTURE)
+    hit["_source"] = {**HIT_FIXTURE["_source"], "form": "8-K", "items": ["2.02", "9.01"]}
+    r = parse_hit(hit, cik_ticker_map(TICKER_ROWS))
+    assert is_earnings_release(r) is True
 
 
 # ---------- CIK<->ticker mapping ----------
