@@ -69,10 +69,17 @@ def parse_hit(hit: dict, tickers: dict[int, dict]) -> dict:
         "form": src.get("form"),
         "filed": src.get("file_date"),
         "accession": accession,
+        "items": src.get("items") or [],  # 8-K item numbers, e.g. ["2.02", "9.01"]
         "snippet": "",
         "doc_url": (base + filename) if base else None,
         "filing_index_url": (base + f"{accession}-index.htm") if base else None,
     }
+
+
+def is_earnings_release(result: dict) -> bool:
+    """True for an 8-K that includes Item 2.02 (Results of Operations) -- the filing type
+    "Analyze this call" wiring (Phase 4) hangs off of."""
+    return result.get("form") == "8-K" and "2.02" in (result.get("items") or [])
 
 
 def snippet_from_text(text: str, query: str, words: int = SNIPPET_WORDS) -> str:

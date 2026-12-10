@@ -509,6 +509,12 @@ function filingSearchPanelHTML() {
     <div class="hits" id="fs-results"></div>
   </section>`;
 }
+// "Analyze this call" (Phase 4): any 8-K Item 2.02 filing or call/transcript hit can trigger the
+// existing live-analysis pipeline for that ticker -- same analyzeLive() the "Analyze any company"
+// panel already uses (owner-token Action-dispatch), not a new pipeline.
+const analyzeButton = (ticker) => `<button class="btn ghost" data-analyze="${esc(ticker)}">Analyze this call</button>`;
+const isEarningsRelease = (r) => r.form === "8-K" && Array.isArray(r.items) && r.items.includes("2.02");
+
 function renderUnifiedResults(result) {
   const box = $("#fs-results");
   if (!box) return;
@@ -520,6 +526,7 @@ function renderUnifiedResults(result) {
       ${c.filing_error ? `<div class="meta">${esc(c.filing_error)}</div>` : ""}
       ${c.transcript ? `<div class="meta">${esc(c.transcript.quarter || "")} call indexed — <a href="${esc(c.transcript.source_url)}" target="_blank" rel="noopener">source ↗</a></div>`
                       : `<div class="meta">Transcript not yet indexed for this ticker.</div>`}
+      <div class="actions">${analyzeButton(c.ticker)}</div>
     </div>`);
   }
   for (const r of result.filings || []) {
@@ -528,6 +535,7 @@ function renderUnifiedResults(result) {
       <div class="cname">${esc(r.company)}</div>
       ${r.snippet ? `<div class="meta">…${esc(r.snippet)}…</div>` : ""}
       <div class="links"><a href="${esc(r.doc_url)}" target="_blank" rel="noopener">Filing ↗</a>${r.filing_index_url ? ` <a href="${esc(r.filing_index_url)}" target="_blank" rel="noopener">Index ↗</a>` : ""}</div>
+      ${r.ticker && isEarningsRelease(r) ? `<div class="actions">${analyzeButton(r.ticker)}</div>` : ""}
     </div>`);
   }
   for (const h of result.transcripts || []) {
@@ -536,9 +544,11 @@ function renderUnifiedResults(result) {
       <div class="cname">${esc(h.company || "")}</div>
       ${h.snippet ? `<div class="meta">…${esc(h.snippet)}…</div>` : ""}
       <div class="links"><a href="${esc(h.source_url)}" target="_blank" rel="noopener">Source ↗</a></div>
+      ${h.ticker ? `<div class="actions">${analyzeButton(h.ticker)}</div>` : ""}
     </div>`);
   }
   box.innerHTML = rows.length ? rows.join("") : `<div class="empty">Nothing matched.</div>`;
+  wireAnalyze();  // the rows above just inserted fresh [data-analyze] buttons
 }
 async function searchFilingsLive(query) {
   query = String(query || "").trim();

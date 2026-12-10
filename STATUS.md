@@ -1,71 +1,61 @@
-# Status — Phase 3: NL query bar unifying filings + transcripts
+# Status — Phase 4: wire analysis on-click
 
 ## What shipped
 
-- **`guidance_tracker/query.py`** — deterministic-first NL routing:
-  - `parse(text, known_tickers=None)` extracts tickers, form types, "since/after"/"until/before"
-    dates, and an intent (`latest_call` / `filing` / `transcript` / `unified`), all with plain
-    regex — no network. With `known_tickers` (the real SEC ticker set) it validates candidates
-    properly; without it, it falls back to an ALL-CAPS heuristic for quick offline use.
-  - `run_query(text, ...)` routes to `search_filings` (Phase 1) and/or `search_transcripts`
-    (Phase 2). `"most recent earnings call(s) for X, Y, Z"` composes, per ticker, the latest 8-K
-    Item 2.02 (reusing `edgar.latest_earnings_8k` — not duplicated) with the latest *indexed*
-    transcript, triggering an on-demand `index.ingest()` first if the ticker hasn't been indexed
-    yet (exactly the "on-demand + cache" behavior Phase 2 described and deferred to this phase).
-  - An **optional cheap-LLM fallback** (`_llm_fallback_parse`) only runs when the deterministic
-    parse found nothing at all to route on. It estimates the call's upper-bound cost from the
-    configured model's published per-token price before calling, and refuses outright — logging
-    why, not silently — if even that estimate would exceed `LLM_RUN_CAP_USD` (default $2.00, read
-    fresh per call, not cached at import). A fallback failure (missing key, rate limit, etc.)
-    never breaks the surrounding query; it's caught and logged.
-  - Factored `extract_date_range()` out of Phase 1's `search.py` so both the CLI's small
-    shorthand parser and this phase's fuller one share one date grammar instead of duplicating it.
-- **`index.latest_transcript(ticker)`** (new) — metadata for a ticker's most recent indexed call
-  (no query to snippet against, so no snippet; still never the `body` column).
-- **CLI**: `python -m guidance_tracker ask "<query>"` — the three example queries from the
-  assignment all route and print correctly; `--out file.json` for machine-readable output,
-  `--no-llm-fallback` to force deterministic-only.
-- **Site**: the Phase 1 filing-search panel became the single unified search box the assignment
-  envisioned — one text input, results interleaved and labeled (`latest call` / `filing` /
-  `call`), still routed through the owner-token Action-dispatch flow per the Phase 0 CORS
-  finding. `search.yml` now runs `ask` instead of `search`, so one Action covers the whole
-  unified query instead of needing a second workflow.
-- **Tests** (`tests/test_query.py`, 15 new): the three required parse cases verbatim from the
-  assignment (multi-ticker + "most recent calls", ticker+form, and a multi-ticker + date-range
-  case), plus free-text/no-signal intent coverage, the offline ticker heuristic, `run_query`
-  orchestration for all three intents with fully injected fakes, and the LLM-fallback cost-cap
-  behavior (skipped-with-log above the cap, never invoked when the deterministic parse already
-  found something).
+- **`search.is_earnings_release(result)`** (new, `guidance_tracker/search.py`) — the routing
+  decision: true only for an 8-K filing result that includes Item 2.02 (Results of Operations).
+  `parse_hit` now carries the 8-K item codes (`"items": ["2.02", "9.01"]`, straight from EDGAR's
+  own response) so this can be computed without any extra request.
+- **Site**: every result the unified search box (Phase 3) can produce that corresponds to an
+  actual earnings call now shows an **"Analyze this call"** button:
+  - a `latest_calls` entry (always — it's already a per-ticker "latest call" composite),
+  - a `filings` hit only when `is_earnings_release` is true for it (an 8-K *without* Item 2.02,
+    e.g. an 8-K about an executive change, correctly gets no button),
+  - a `transcripts` hit (always — it's a transcript/call hit by construction).
 
-## A real bug caught while wiring this up
+  The button reuses the **existing** `analyzeLive(ticker)` function and the existing
+  `[data-analyze]` / `wireAnalyze()` click-wiring that "Analyze any company" already uses — same
+  owner-token Action-dispatch flow, same `update.yml`. Nothing new was built for the trigger
+  itself; this phase is entirely about *which* search results earn that button. The daily
+  BE/MSFT/GOOGL scheduled Action (`update.yml`'s cron trigger) is untouched — the same workflow
+  file, unedited, still runs it.
+- **Tests** (`tests/test_search.py`, 5 new): `is_earnings_release` for the four cases that matter —
+  8-K with Item 2.02 (true), 8-K without it (false), a non-8-K form even if "2.02" somehow
+  appears in its items (false — form must be 8-K), and an 8-K with no `items` field at all
+  (false, not a crash) — plus a `parse_hit` test confirming the item codes flow through from a
+  realistic EDGAR fixture.
 
-`LLM_RUN_CAP_USD` was read into a module-level constant at import time — so setting the env var
-in a workflow or test after the module was already imported would silently have no effect. Fixed
-by reading `os.environ` fresh inside the cost-check call; caught by a test that sets the env var
-via `monkeypatch` and expects the cap to apply.
+## How I verified the site-side wiring
 
-## How to verify
+No Node.js is available in this environment, so I could not run a full real-browser click-through
+(browser-automation skill needs `node`, which isn't installed here) — saying that plainly rather
+than claiming a browser test that didn't happen. What I did verify:
+
+- JS syntax is valid (`new Function(code)` via `osascript -l JavaScript`, the same check used in
+  earlier phases).
+- The two new pure functions, extracted and run directly in a JS engine: `is_earnings_release`'s
+  client-side twin (`isEarningsRelease`) returns `true`/`false` on exactly the same four cases as
+  the Python tests above, and `analyzeButton(ticker)` generates the correct
+  `<button data-analyze="MSFT">` markup.
+- The click wiring itself is not new code: `renderUnifiedResults` calls the pre-existing
+  `wireAnalyze()` after inserting its rows, the same pattern `renderHome`/`renderBrief`/
+  `renderReport` already use (and that already works in production for "Analyze any company" and
+  the coverage cards) — reusing a working mechanism rather than writing a new one.
 
 ```
 pip install -r requirements.txt
-python -m pytest -q   # 64 passed, no network, no keys
-export SEC_USER_AGENT="Your Name you@example.com"
-python -m guidance_tracker ask "most recent earnings calls for COST, BE, and GOOGL"
-python -m guidance_tracker ask "MSFT 10-K"
-python -m guidance_tracker ask "8-K filings since 2026-01-01 for NVDA and MSFT"
+python -m pytest -q   # 69 passed, no network, no keys
 ```
-All three ran live against real SEC EDGAR data while building this phase (shown in the PR
-description) and route and resolve correctly. The two filing-shaped queries return real filings
-with working links; the "most recent calls" query correctly fetches each ticker's latest 8-K and
-reports "not indexed" for the transcript half, since no `FMP_API_KEY` is configured yet (Phase 2's
-same open item) — that's a real, honest result, not a stub.
 
-Site: open `docs/index.html` — the unified panel renders for everyone; with an owner token, a
-query dispatches `search.yml` (now running `ask`) and renders the labeled, interleaved results
-once the run completes.
+## Acceptance
 
-## Next: Phase 4
+"Clicking analyze on an uncovered ticker produces a validated analysis via the existing flow" is
+unchanged from before this phase — `analyzeLive()` already does exactly that (Phase 1 of the
+original pipeline, well before this assignment). What's new here is that a ticker surfaced by the
+*unified search box* now has a button that calls it, for the three result shapes above, gated
+correctly to real earnings-call material.
 
-Wire "Analyze this call" on-click for any 8-K Item 2.02 / earnings-call result surfaced by this
-unified search, reusing the existing owner-token update-pipeline trigger — no change to the daily
-BE/MSFT/GOOGL Action.
+## Next: docs
+
+README update covering the new search + transcript surfaces, `FMP_API_KEY` setup, and the
+scope/cost boundaries each phase upheld — the final deliverable for this assignment.
