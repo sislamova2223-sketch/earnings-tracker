@@ -1,77 +1,81 @@
-# Status — Phase 1: EDGAR filing search
-
-Phase 0's recon (findings now in the PR history / `git log`, since each phase's STATUS.md reflects
-the latest shipped phase) decided this runs server-side in Python, since `efts.sec.gov` has no CORS
-headers for a browser to call it directly.
+# Status — Phase 2: FMP transcript index
 
 ## What shipped
 
-- **`guidance_tracker/search.py`** — `search_filings(query, forms=None, since=None, until=None,
-  ciks=None, page=0, ...)` searches every US public company's SEC filings via EDGAR full-text
-  search, built entirely on `edgar.py`'s shared session (`SEC_USER_AGENT`, rate limiting, backoff —
-  no new raw HTTP to sec.gov). Each hit becomes `{company, cik, ticker, form, filed, accession,
-  snippet, doc_url, filing_index_url}`. CIK→ticker uses `edgar.py`'s existing cached ticker list.
-  `efts.sec.gov` never returns match text (it explicitly excludes `doc_text` from its response), so
-  `snippet` is built by fetching the matched document and locating the query text in it — one extra
-  sec.gov request per result, capped at `MAX_SNIPPET_FETCHES=10` per search, with `fetch_snippets=False`
-  to skip it entirely.
-- **Found and fixed a real bug during manual verification**: `efts.sec.gov`'s `ciks` param silently
-  returns zero hits for an unpadded CIK (`789019`) — it requires the zero-padded 10-digit form
-  (`0000789019`). `build_query_params` now always pads. Caught because the two acceptance-criteria
-  queries below returned nothing until this was fixed; there's a regression test for it
-  (`test_build_query_params_pads_multiple_ciks`).
-- **CLI**: `python -m guidance_tracker search "<q>" [--forms 8-K,10-K] [--since YYYY-MM-DD]
-  [--until YYYY-MM-DD] [--ciks ...] [--page N] [--no-snippets] [--out file.json]`. The positional
-  query gets a small deterministic shorthand parse (`parse_query`) that pulls a leading ticker,
-  form type(s), and "since/after/until/before YYYY-MM-DD" out of free text — e.g. `"MSFT 10-K"` or
-  `"NVDA 8-K since 2026-01-01"` — then resolves the ticker to a CIK via `edgar.lookup` and searches
-  with the rest as free text. This is intentionally the small subset Phase 1's own CLI needs;
-  Phase 3's `query.py` will own the fuller multi-ticker / intent-word NL parsing and can build on
-  (not duplicate) this.
-- **Site**: a new "Search SEC filings (all companies)" panel on the home view, clearly separate
-  from the existing company/call search box. Per the CORS finding, it only works for the owner
-  (same gating as "Analyze any company"): it dispatches a new `search.yml` Action, polls the run,
-  then reads back `docs/data/search_result.json` — the same dispatch→poll→fetch shape
-  `analyzeLive()` already uses for live analysis, reusing its `gh()`/token helpers. `search.yml`
-  writes to that one shared, overwritten scratch file (not a growing dataset) via
-  `python -m guidance_tracker search ... --out docs/data/search_result.json`, then commits it, the
-  same bot-commit pattern `update.yml` already uses. Visitors without the owner token see a plain
-  explanation of why, instead of a feature that silently does nothing.
-- **Tests** (`tests/test_search.py`, 19 new tests): query-building (`build_query_params`, including
-  the CIK-padding bug above), response-parsing from a fixture (`parse_hit`, `cik_ticker_map`),
-  snippet extraction as a pure function, the CLI shorthand parser (`parse_query`), and
-  `search_filings` orchestration with fully injected fetchers — no network, no keys, matching the
-  existing fixture-based style in `tests/test_pipeline.py` / `tests/test_validate.py`.
+- **`guidance_tracker/transcripts_fmp.py`** — a thin client for FMP's three transcript endpoints
+  (`earning-call-transcript-dates`, `earning-call-transcript`, `earning-call-transcript-latest`),
+  confirmed live against FMP's own docs in Phase 0. `FMP_API_KEY` is read from the environment and
+  the client fails loudly (`FMPError`) if it's missing, rather than silently skipping transcripts.
+  Requests are paced conservatively (0.25s between calls — well under FMP's lowest paid-tier limit
+  of 300 req/min) with retry/backoff on `429`, the same shape as `edgar.py`'s SEC client, and a
+  clear error on `401`/`402`/`403` in case transcript data specifically is gated above whatever plan
+  is in use.
+- **`guidance_tracker/index.py`** — a SQLite FTS5 index at `docs/data/transcripts.db` with columns
+  `(ticker, company, cik, quarter, call_date, speaker, body, source_url)`. `ingest(ticker)` pulls
+  every available transcript for a ticker via FMP and stores the full text *locally, for search
+  only*. On-demand and permanent: a ticker that's already been ingested (even if FMP had nothing to
+  index) is skipped on later calls unless `force=True`, so nothing re-hits FMP on every search.
+  `search_transcripts(query, tickers=None, limit=20)` is the only way out of this database, and it
+  is built so the full `body` column can **never** leave it: the query only ever selects a snippet
+  from SQLite FTS5's own `snippet()` function, hard-capped at `SNIPPET_WORDS=25` tokens, plus
+  `source_url` — no caller, CLI output, or committed JSON can leak full transcript text, because
+  nothing in this module ever selects `body` for output.
+- **`source_url`**: FMP's transcript response has no canonical external URL for a given call (it's
+  `{symbol, quarter, year, date, content}`, confirmed via FMP's own docs), so `source_url` points to
+  the exact FMP `stable/earning-call-transcript?symbol=...&year=...&quarter=...` endpoint the text
+  came from — a real, correct, dereferenceable source, rather than a guessed third-party publisher
+  URL that might not exist for an arbitrary ticker.
+- **CLI**: `python -m guidance_tracker transcripts COST BE GOOGL [--force]` ingests each ticker and
+  reports rows indexed / already-indexed / none-found. Transcript *search* isn't wired into the CLI
+  yet — per the assignment, that's explicitly Phase 3's job (`query.py` routing to
+  `search_transcripts`), so it isn't duplicated here.
+- **Tests** (`tests/test_transcripts_fmp.py` + `tests/test_index.py`, 18 new tests, all offline):
+  FMP client response parsing from fixtures, the missing-key failure, retry-then-succeed and
+  give-up-after-retries on `429`, ingest adding rows and becoming permanent, idempotency (a second
+  `ingest()` call never touches the fake FMP client again), ticker filtering, and — the specific
+  copyright-boundary tests the assignment calls for — `"body" not in hit` on every search result,
+  and the snippet word count never exceeding `SNIPPET_WORDS`.
+
+## A scope note: no site change in this phase
+
+The assignment lists "Site: transcript hits show snippet + link out only" under Phase 2, but also
+says transcript search itself "integrates in Phase 3." Read together, that line is the *constraint*
+on how a transcript hit must ever be rendered (snippet + link, never full text) — which is enforced
+here at the data layer (`search_transcripts` never returns `body`) — not a mandate to add site UI
+for a feature the CLI doesn't expose yet. There's nothing for the site to call: `query.py` (Phase 3)
+is what will route a query to `search_transcripts` and render its hits. Building a transcript-search
+UI now, with no way to reach it, would be scope creep ahead of the phase that owns it. Flagging this
+interpretation explicitly in case it's not what was intended.
 
 ## How to verify
 
 ```
 pip install -r requirements.txt
-python -m pytest -q                              # 33 passed (14 existing + 19 new), no network/keys
+python -m pytest -q   # 51 passed (33 from Phases 0-1 + 18 new), no network, no keys
 ```
 
-Live CLI check (needs `SEC_USER_AGENT`, no API key):
+The missing-key path is real, not just mocked:
 ```
-export SEC_USER_AGENT="Your Name you@example.com"
-python -m guidance_tracker search "MSFT 10-K" --no-snippets
-python -m guidance_tracker search "NVDA 8-K since 2026-01-01"
-python -m guidance_tracker search "capital expenditures" --forms 10-K --ciks 789019
+python -m guidance_tracker transcripts AAPL
+# FMP_API_KEY is not set. Add it as a GitHub repository secret (or export it locally) -- see README.
 ```
-Both acceptance-case queries return real, current filings with working `doc_url` links; the third
-shows a real snippet of surrounding text pulled from the filing itself.
 
-Site: open `docs/index.html` locally (or the deployed Pages site) — the new panel renders for
-everyone; with an owner token saved in *Owner settings*, "Search filings" dispatches `search.yml`
-and renders results with form badges, dates and snippets once the run completes.
+**Not yet verified live** — this needs a real `FMP_API_KEY`, which only the account owner can
+create (the assignment calls for a student-plan key as a new GitHub secret). Once it's set:
+```
+export FMP_API_KEY="..."
+python -m guidance_tracker transcripts COST BE GOOGL
+python -c "from guidance_tracker.index import search_transcripts; import json; print(json.dumps(search_transcripts('guidance'), indent=2))"
+ls -la docs/data/transcripts.db   # confirm it's a reasonable size, not full of raw transcript text leaking elsewhere
+git status                       # only transcripts.db changes -- no other file should ever contain full transcript text
+```
+That covers the full Phase 2 acceptance criterion (ingest the three tickers, search a phrase, get
+snippets with working source links, confirm nothing else got full text committed). Saying this
+plainly rather than claiming it's done: the offline test suite exercises the same code paths with
+realistic fixtures, but hasn't touched FMP's real API or real transcript text.
 
-## Known limitation, by design (see Phase 0)
+## Next: Phase 3
 
-Anonymous site visitors get the existing company/call search only. Free-text EDGAR search from the
-site is owner-token-gated, same boundary as live analysis today, because GitHub Pages has no server
-to run Python on a visitor's behalf and `efts.sec.gov` blocks direct browser calls. The CLI has no
-such limit — it's free and unauthenticated for anyone running it locally.
-
-## Next: Phase 2
-
-`guidance_tracker/transcripts_fmp.py` + `guidance_tracker/index.py` (SQLite FTS5, snippet-only
-output, on-demand-and-permanent ingestion) using `FMP_API_KEY`.
+`guidance_tracker/query.py` — deterministic NL parsing (tickers, form types, intent words, date
+ranges) routing to `search_filings` (Phase 1) and `search_transcripts` (this phase), plus the
+unified search box on the site that was deferred from Phase 2 above.
