@@ -70,6 +70,51 @@ Investor relations transcript ────────┘     (every item carrie
 - **Request by issue (alternative):** opening an issue titled `Add NVDA` also works (`request.yml`); only the repo
   owner's issues run.
 
+## Search all of EDGAR + transcripts
+
+Beyond the covered companies' guidance tracking above, the site and CLI also work as a general
+search tool: "Google for SEC filings + earnings calls" across every US public company, not just
+BE/MSFT/GOOGL.
+
+- **Filing search** (`guidance_tracker/search.py`): full-text search across any company's 10-K,
+  8-K, 10-Q and other EDGAR filings, via `efts.sec.gov` through the same rate-limited SEC session
+  `edgar.py` already uses.
+- **Transcript search** (`guidance_tracker/transcripts_fmp.py` + `guidance_tracker/index.py`): a
+  SQLite FTS5 index of earnings-call transcripts pulled from [Financial Modeling Prep](https://financialmodelingprep.com).
+  Indexing is **on-demand and permanent** — searching a ticker that hasn't been indexed yet
+  triggers a one-time ingest, then it's cached in `docs/data/transcripts.db`.
+- **One query box** (`guidance_tracker/query.py`): deterministic parsing of tickers, form types,
+  dates and intent routes a plain-English query to one or both of the above. For example:
+  - `"MSFT 10-K"` — Microsoft's 10-K filings
+  - `"NVDA 8-K since 2026-01-01"` — NVIDIA's 8-K filings this year
+  - `"most recent earnings calls for COST, BE, and GOOGL"` — each ticker's latest 8-K Item 2.02
+    plus its latest indexed transcript
+  - A query the deterministic parser can't route on falls back to a single cheap LLM call, capped
+    by `LLM_RUN_CAP_USD` (default $2.00 per call; the run aborts and logs rather than overspend).
+
+```bash
+python -m guidance_tracker search "capital expenditures" --forms 10-K --since 2026-01-01
+python -m guidance_tracker transcripts COST BE GOOGL   # index transcripts (needs FMP_API_KEY)
+python -m guidance_tracker ask "most recent earnings calls for COST, BE, and GOOGL"
+```
+
+On the site, this is the "Search SEC filings & earnings calls" box. Results are labeled
+(`latest call` / `filing` / `call`) and interleaved, with "Analyze this call" on any 8-K Item 2.02
+filing or transcript hit — same owner-token flow as "Analyze any company" above, no new pipeline.
+
+**Scope and cost boundaries this upholds:**
+- EDGAR filing search is free and universal — no API key, works for any US-listed ticker, through
+  the CLI without any owner access.
+- Transcript search is snippet-only: every hit is a ≤25-word snippet plus a link to the source. The
+  full transcript text is indexed locally for search but **never** committed to a JSON file, served
+  by the CLI, or shown on the site — copyright boundary enforced in `index.py` itself, not just by
+  convention (the `body` column is never selected outside ingestion).
+- The LLM is never called automatically for search — only as a last-resort fallback, and only
+  within its per-run cost cap.
+- Because EDGAR's full-text search has no CORS headers, live filing/transcript search from the
+  site (as opposed to the CLI) needs the owner's GitHub token, the same boundary the existing live
+  analysis feature already has — not a new limitation introduced for search.
+
 ## Setup (one time)
 
 1. **API key:** create a key at [console.anthropic.com](https://console.anthropic.com) and add a few dollars of
@@ -81,8 +126,16 @@ Investor relations transcript ────────┘     (every item carrie
 4. **Turn on the website:** go to **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 5. **First run:** go to **Actions → Update earnings calls → Run workflow**. After that it runs on its own every weekday
    evening, around 6–7 pm ET.
+6. **Transcript search (optional):** create a [Financial Modeling Prep](https://financialmodelingprep.com)
+   API key (the student plan is enough — this project only needs the transcript endpoints) and add
+   it as a repository secret named `FMP_API_KEY`. Without it, filing search and the NL query box
+   still work; only `python -m guidance_tracker transcripts ...` and the transcript half of `ask`
+   need it, and they fail loudly with a clear message if it's missing rather than silently
+   skipping transcripts.
 
-Optional: set a `TRACKER_MODEL` variable to use a different Claude model (default `claude-sonnet-5-5`).
+Optional: set a `TRACKER_MODEL` variable to use a different Claude model (default `claude-sonnet-5-5`),
+or `LLM_RUN_CAP_USD` to change the per-run cost cap on the NL query box's cheap-LLM fallback
+(default `2.00`).
 
 ## Run it locally
 
@@ -134,8 +187,12 @@ python -m guidance_tracker run NWSC --quarter "Q1 FY26" \
 | `guidance_tracker/validate.py` | Quote and number checks |
 | `guidance_tracker/update.py` | Orchestration; writes `docs/data` |
 | `guidance_tracker/brief.py` | Optional one-page HTML/Markdown brief for a single call |
+| `guidance_tracker/search.py` | Full-text search across any company's SEC filings (EDGAR) |
+| `guidance_tracker/transcripts_fmp.py` | Financial Modeling Prep client for earnings-call transcripts |
+| `guidance_tracker/index.py` | SQLite FTS5 transcript index; on-demand ingest, snippet-only search |
+| `guidance_tracker/query.py` | NL query routing (tickers/forms/dates/intent) over search + index |
 | `docs/` | The website (static HTML + JSON data) |
-| `.github/workflows/` | `update` (daily), `request` (issue-driven), `pages` (deploy), `tests` |
+| `.github/workflows/` | `update` (daily), `request` (issue-driven), `search` (NL query box), `pages` (deploy), `tests` |
 
 ## Limitations
 
@@ -147,6 +204,13 @@ python -m guidance_tracker run NWSC --quarter "Q1 FY26" \
 - **Tone is judgment.** Guidance and results are checked mechanically. Tone labels (positive, cautious, negative)
   are the model's reading, but the quote behind each one is still checked against the source.
 - **Not investment advice.** This is a research and learning project.
+- **Live search from the site is owner-gated.** EDGAR's full-text search has no CORS headers, so
+  a browser can't call it directly; live filing/transcript search on the site goes through the
+  owner-token Action-dispatch flow, same as live analysis. The CLI (`search`, `ask`) has no such
+  limit — anyone running it locally gets free, unauthenticated filing search.
+- **`docs/data/transcripts.db` grows as tickers get searched.** Ingestion is on-demand and
+  permanent, so the committed index grows with usage. Fine at the current scope (a handful of
+  tickers); worth watching if it grows toward GitHub's 50 MB per-file warning over time.
 
 ## Roadmap
 

@@ -1,61 +1,52 @@
-# Status — Phase 4: wire analysis on-click
+# Status — Docs: search + transcripts
+
+Final deliverable for the "search all of EDGAR + transcripts" assignment. All feature work shipped
+in Phases 0–4 (merged to `main`); this phase documents it.
 
 ## What shipped
 
-- **`search.is_earnings_release(result)`** (new, `guidance_tracker/search.py`) — the routing
-  decision: true only for an 8-K filing result that includes Item 2.02 (Results of Operations).
-  `parse_hit` now carries the 8-K item codes (`"items": ["2.02", "9.01"]`, straight from EDGAR's
-  own response) so this can be computed without any extra request.
-- **Site**: every result the unified search box (Phase 3) can produce that corresponds to an
-  actual earnings call now shows an **"Analyze this call"** button:
-  - a `latest_calls` entry (always — it's already a per-ticker "latest call" composite),
-  - a `filings` hit only when `is_earnings_release` is true for it (an 8-K *without* Item 2.02,
-    e.g. an 8-K about an executive change, correctly gets no button),
-  - a `transcripts` hit (always — it's a transcript/call hit by construction).
+- **README** — new "Search all of EDGAR + transcripts" section: what filing search, transcript
+  search, and the NL query box do, example queries (including the three the assignment named),
+  and the scope/cost boundaries each phase upheld (free + universal filing search, snippet-only
+  transcripts, LLM-fallback-only-as-last-resort-and-cost-capped, owner-token-gated live site
+  search). "Setup" gained the `FMP_API_KEY` secret step and the `LLM_RUN_CAP_USD` variable.
+  "Project layout" lists `search.py`, `transcripts_fmp.py`, `index.py`, `query.py`. "Limitations"
+  gained two entries: live search is owner-gated on the site (not the CLI), and
+  `docs/data/transcripts.db` grows with usage.
 
-  The button reuses the **existing** `analyzeLive(ticker)` function and the existing
-  `[data-analyze]` / `wireAnalyze()` click-wiring that "Analyze any company" already uses — same
-  owner-token Action-dispatch flow, same `update.yml`. Nothing new was built for the trigger
-  itself; this phase is entirely about *which* search results earn that button. The daily
-  BE/MSFT/GOOGL scheduled Action (`update.yml`'s cron trigger) is untouched — the same workflow
-  file, unedited, still runs it.
-- **Tests** (`tests/test_search.py`, 5 new): `is_earnings_release` for the four cases that matter —
-  8-K with Item 2.02 (true), 8-K without it (false), a non-8-K form even if "2.02" somehow
-  appears in its items (false — form must be 8-K), and an 8-K with no `items` field at all
-  (false, not a crash) — plus a `parse_hit` test confirming the item codes flow through from a
-  realistic EDGAR fixture.
-
-## How I verified the site-side wiring
-
-No Node.js is available in this environment, so I could not run a full real-browser click-through
-(browser-automation skill needs `node`, which isn't installed here) — saying that plainly rather
-than claiming a browser test that didn't happen. What I did verify:
-
-- JS syntax is valid (`new Function(code)` via `osascript -l JavaScript`, the same check used in
-  earlier phases).
-- The two new pure functions, extracted and run directly in a JS engine: `is_earnings_release`'s
-  client-side twin (`isEarningsRelease`) returns `true`/`false` on exactly the same four cases as
-  the Python tests above, and `analyzeButton(ticker)` generates the correct
-  `<button data-analyze="MSFT">` markup.
-- The click wiring itself is not new code: `renderUnifiedResults` calls the pre-existing
-  `wireAnalyze()` after inserting its rows, the same pattern `renderHome`/`renderBrief`/
-  `renderReport` already use (and that already works in production for "Analyze any company" and
-  the coverage cards) — reusing a working mechanism rather than writing a new one.
+## How to verify
 
 ```
 pip install -r requirements.txt
-python -m pytest -q   # 69 passed, no network, no keys
+python -m pytest -q   # 69 passed, no network, no keys (unchanged by this docs-only phase)
 ```
 
-## Acceptance
+Read `README.md`'s new section and check it against the live CLI output quoted in Phases 1–4's
+STATUS.md history (preserved in each phase's merged PR description) — every example command in
+the README was actually run against live SEC data while building the corresponding phase.
 
-"Clicking analyze on an uncovered ticker produces a validated analysis via the existing flow" is
-unchanged from before this phase — `analyzeLive()` already does exactly that (Phase 1 of the
-original pipeline, well before this assignment). What's new here is that a ticker surfaced by the
-*unified search box* now has a button that calls it, for the three result shapes above, gated
-correctly to real earnings-call material.
+## Summary of all 5 phases (for the record)
 
-## Next: docs
+| Phase | PR | What |
+|---|---|---|
+| 0 | #2 | Recon: EDGAR CORS blocked, efts.sec.gov params, FMP endpoints, FTS5 decision |
+| 1 | #3 | `search.py` — EDGAR full-text filing search, CLI, site panel |
+| 2 | #4 | `transcripts_fmp.py` + `index.py` — snippet-only transcript index |
+| 3 | #5 | `query.py` — NL routing, unified search box, LLM fallback with cost cap |
+| 4 | #6 | "Analyze this call" wired onto earnings-call search results |
+| docs | this PR | README |
 
-README update covering the new search + transcript surfaces, `FMP_API_KEY` setup, and the
-scope/cost boundaries each phase upheld — the final deliverable for this assignment.
+Global rules upheld throughout, verifiable in the code itself, not just by assertion:
+- Every sec.gov request goes through `edgar.py`'s shared session — `search.py` imports and reuses
+  `edgar._get`/`edgar._tickers`/`edgar.ARCHIVE_URL`, never a new `requests` call to sec.gov.
+- No committed keys; `transcripts_fmp.py` fails loudly (`FMPError`) if `FMP_API_KEY` is unset.
+- `index.search_transcripts()` never selects the `body` column — copyright boundary enforced at
+  the SQL layer, not by convention; every returned snippet is bounded by `SNIPPET_WORDS=25` via
+  SQLite FTS5's own `snippet()`.
+- The LLM fallback in `query.py` only runs on an empty deterministic parse, estimates its own
+  upper-bound cost before calling, and refuses (logging why) above `LLM_RUN_CAP_USD`.
+- `pytest -q` passes with no network and no keys at every phase (69 tests now, 0 at the daily-
+  pipeline baseline this assignment started from) — every new test file uses the same injected-
+  fetcher/fixture style already established in `tests/test_pipeline.py` and `tests/test_validate.py`.
+- The daily BE/MSFT/GOOGL `update.yml` Action was never edited across all 5 phases.
+- No push to `main` outside of merging each phase's own PR; `main` was never force-pushed.
