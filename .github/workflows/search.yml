@@ -46,4 +46,5 @@ jobs:
           git config user.name "earnings-tracker-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/search_result.json
+          [ -f docs/data/transcripts.db ] && git add docs/data/transcripts.db
           git diff --cached --quiet || (git commit -m "Search result: ${{ github.event.inputs.query }}" && git pull --rebase && git push)
