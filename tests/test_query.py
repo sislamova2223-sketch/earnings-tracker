@@ -48,6 +48,14 @@ def test_parse_rejects_lowercase_or_unknown_as_ticker():
     assert p["tickers"] == []
 
 
+def test_parse_strips_connective_filler_from_remaining_text():
+    # Caught live: "most recent earnings calls for COST, BE, and GOOGL" left "for and" in
+    # parsed["text"] -- harmless for latest_call (text is unused there) but would leak into
+    # the free-text query for filing/transcript/unified intents.
+    p = query.parse("most recent earnings calls for COST, BE, and GOOGL", KNOWN_TICKERS)
+    assert p["text"] == ""
+
+
 # ---------- run_query orchestration, fully injected (no network, no keys) ----------
 def test_run_query_latest_call_composes_filing_and_transcript():
     def latest_8k_fn(cik):
