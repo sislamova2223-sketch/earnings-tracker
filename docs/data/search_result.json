@@ -6,12 +6,21 @@
     "forms": [],
     "since": null,
     "until": null,
-    "intent": "transcript",
+    "intent": "latest_call",
     "text": ""
   },
   "filings": [],
   "transcripts": [],
-  "latest_calls": [],
+  "latest_calls": [
+    {
+      "ticker": "PEP",
+      "cik": 77476,
+      "filing": {
+        "accession": "0000077476-26-000050",
+        "filing_date": "2026-10-08"
+      }
+    }
+  ],
   "ingest_errors": {
     "PEP": "FMP refused earning-call-transcript-dates (402): Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financialmodelingprep.com/"
   }
