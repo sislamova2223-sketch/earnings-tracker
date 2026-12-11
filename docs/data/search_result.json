@@ -1,6 +1,47 @@
 {
-  "parsed": {"tickers": [], "forms": [], "since": null, "until": null, "intent": "unified", "text": ""},
+  "parsed": {
+    "tickers": [
+      "COST",
+      "BE",
+      "GOOGL"
+    ],
+    "forms": [],
+    "since": null,
+    "until": null,
+    "intent": "latest_call",
+    "text": "most recent earnings calls for and"
+  },
   "filings": [],
   "transcripts": [],
-  "latest_calls": []
+  "latest_calls": [
+    {
+      "ticker": "COST",
+      "cik": 909832,
+      "filing": {
+        "accession": "0000909832-26-000181",
+        "filing_date": "2026-12-10"
+      }
+    },
+    {
+      "ticker": "BE",
+      "cik": 1664703,
+      "filing": {
+        "accession": "0001628280-26-066890",
+        "filing_date": "2026-10-22"
+      }
+    },
+    {
+      "ticker": "GOOGL",
+      "cik": 1652044,
+      "filing": {
+        "accession": "0001652044-26-000080",
+        "filing_date": "2026-10-28"
+      }
+    }
+  ],
+  "ingest_errors": {
+    "COST": "FMP refused earning-call-transcript-dates (402): Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financialmodelingprep.com/",
+    "BE": "FMP refused earning-call-transcript-dates (402): Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financialmodelingprep.com/",
+    "GOOGL": "FMP refused earning-call-transcript-dates (402): Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financialmodelingprep.com/"
+  }
 }
