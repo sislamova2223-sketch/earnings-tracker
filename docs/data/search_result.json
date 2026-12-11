@@ -1,27 +1,1337 @@
 {
   "parsed": {
-    "tickers": [
-      "PEP"
-    ],
+    "tickers": [],
     "forms": [],
     "since": null,
     "until": null,
-    "intent": "latest_call",
-    "text": ""
+    "intent": "unified",
+    "text": "capex"
   },
-  "filings": [],
-  "transcripts": [],
-  "latest_calls": [
+  "filings": [
     {
-      "ticker": "PEP",
-      "cik": 77476,
-      "filing": {
-        "accession": "0000077476-26-000050",
-        "filing_date": "2026-10-08"
-      }
+      "company": "MGM Resorts International",
+      "cik": 789570,
+      "ticker": "MGM",
+      "form": "10-Q",
+      "filed": "2021-08-06",
+      "accession": "0001564590-21-041935",
+      "items": [],
+      "snippet": "Lease. B.Landlord and Tenant desire to amend the Lease to extend the date by which Tenant is obligated to spend at least $275,000,000 on Qualifying CapEx from the expiration of the CapEx Testing Period ending December 31, 2023 until December 31, 2025 as more particularly set forth herein. AGREEMENT NOW, THEREFORE,",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/789570/000156459021041935/mgm-ex101_45.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789570/000156459021041935/0001564590-21-041935-index.htm"
+    },
+    {
+      "company": "NEPTUNE SOCIETY INC/FL",
+      "cik": 1098532,
+      "ticker": null,
+      "form": "SC 13E3/A",
+      "filed": "2005-07-14",
+      "accession": "0001047469-05-019376",
+      "items": [],
+      "snippet": "Delaware limited partnership (\"CapEx\"), Bow River Capital Fund, LP (\"Bow River I\") and Bow River Capital Fund II, LP (\"Bow River II\" and together with CapEx and Bow River I, the \"CapEx Parties\"). R E C I T A L S A. The CapEx Parties hold warrants (collectively, the \"Warrants\"), representing",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1098532/000104746905019376/a2160828zex-99_d1.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1098532/000104746905019376/0001047469-05-019376-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2017-02-28",
+      "accession": "0001564590-17-002840",
+      "items": [],
+      "snippet": "the Parties executed an Eleventh Amended and Restated Rent Supplement (Stanton/Brady/Celeste Lease) effective as of January 1, 2017 (the \u201cEleventh Amended Supplement\u201d); WHEREAS, the Incremental CapEx and Lessee CapEx for 2016 were different than expected by the Eleventh Amended Supplement and the Parties wish to effect a Rent Validation (as set",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459017002840/hifr-ex109_1226.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459017002840/0001564590-17-002840-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2017-02-28",
+      "accession": "0001564590-17-002840",
+      "items": [],
+      "snippet": "the Parties executed an Eleventh Amended and Restated Rent Supplement (McAllen Lease) effective as of January 1, 2017 (the \u201cEleventh Amended Supplement\u201d); WHEREAS, the Incremental CapEx for 2016 was different than expected by the Eleventh Amended Supplement and the Parties wish to effect a Rent Validation (as set forth in Section",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459017002840/hifr-ex107_1225.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459017002840/0001564590-17-002840-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2018-01-05",
+      "accession": "0001193125-18-004433",
+      "items": [
+        "1.01",
+        "1.02",
+        "9.01"
+      ],
+      "snippet": "Amended Supplement pursuant to Section 3.2(b) of the ERCOT Transmission Lease; and WHEREAS, the Parties intend to memorialize in this Eighth Amended Supplement the Incremental CapEx the Parties expect during 2018. NOW THEREFORE, in consideration of the premises and for other good and valuable consideration, the receipt of which is hereby",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312518004433/d517698dex105.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312518004433/0001193125-18-004433-index.htm"
+    },
+    {
+      "company": "Dermavant Sciences Ltd",
+      "cik": 1753483,
+      "ticker": null,
+      "form": "DRS/A",
+      "filed": "2019-03-11",
+      "accession": "0000950123-19-002639",
+      "items": [],
+      "snippet": "TO RULE 406 OF THE SECURITIES ACT OF 1933, AS AMENDED. Dermavant Sciences GmbH Viaduktstrasse 8 4051 Basel Switzerland 5 November 2018 Dear Sirs Tapinarof: CapEx Letter Agreement By Section 9.10(b) of the Asset Purchase Agreement dated July 10, 2018, between GlaxoSmithKline Intellectual Property Development Ltd., Glaxo Group Limited and Dermavant",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1753483/000095012319002639/filename15.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1753483/000095012319002639/0000950123-19-002639-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2018-01-05",
+      "accession": "0001193125-18-004433",
+      "items": [
+        "1.01",
+        "1.02",
+        "9.01"
+      ],
+      "snippet": "Thirteenth Amended Supplement pursuant to Section 3.2(b) of the McAllen Lease; and WHEREAS, the Parties intend to memorialize in this Fourteenth Amended Supplement the Incremental CapEx the Parties expect during 2018. NOW THEREFORE, in consideration of the premises and for other good and valuable consideration, the receipt of which is hereby",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312518004433/d517698dex103.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312518004433/0001193125-18-004433-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2017-01-03",
+      "accession": "0001193125-17-000347",
+      "items": [
+        "1.01",
+        "8.01",
+        "9.01"
+      ],
+      "snippet": "Eighth Amended Supplement pursuant to Section 3.2(b) of the CREZ Lease; and WHEREAS, the Parties intend to memorialize in this Ninth Amended Supplement the Incremental CapEx the Parties expect during 2017. NOW THEREFORE, in consideration of the premises and for other good and valuable consideration, the receipt of which is hereby",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312517000347/d278375dex103.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312517000347/0001193125-17-000347-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2018-03-05",
+      "accession": "0001564590-18-004382",
+      "items": [],
+      "snippet": "Assets\u201d); WHEREAS, on December 31, 2017, the Parties executed a Fourteenth Amended and Restated Rent Supplement (McAllen Lease) (the \u201cFourteenth Amended Supplement\u201d); WHEREAS, the Incremental CapEx for 2017, together with the Rate Base of the Disposed McAllen Assets as of the Exchange Transaction Closing Date, were different than expected by the",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459018004382/hifr-ex1010_619.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459018004382/0001564590-18-004382-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2017-01-03",
+      "accession": "0001193125-17-000347",
+      "items": [
+        "1.01",
+        "8.01",
+        "9.01"
+      ],
+      "snippet": "Tenth Amended Supplement pursuant to Section 3.2(b) of the McAllen Lease; and WHEREAS, the Parties intend to memorialize in this Eleventh Amended Supplement the Incremental CapEx the Parties expect during 2017. NOW THEREFORE, in consideration of the premises and for other good and valuable consideration, the receipt of which is hereby",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312517000347/d278375dex101.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312517000347/0001193125-17-000347-index.htm"
+    },
+    {
+      "company": "MEDTOX SCIENTIFIC INC",
+      "cik": 739944,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2004-03-18",
+      "accession": "0000739944-04-000011",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/739944/000073994404000011/exhibit10-30.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/739944/000073994404000011/0000739944-04-000011-index.htm"
+    },
+    {
+      "company": "Dermavant Sciences Ltd",
+      "cik": 1753483,
+      "ticker": null,
+      "form": "S-1",
+      "filed": "2019-05-24",
+      "accession": "0001193125-19-157086",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1753483/000119312519157086/d625659dex1016.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1753483/000119312519157086/0001193125-19-157086-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2017-02-28",
+      "accession": "0001564590-17-002840",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459017002840/hifr-ex1013_1224.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459017002840/0001564590-17-002840-index.htm"
+    },
+    {
+      "company": "Aly Energy Services, Inc.",
+      "cik": 946822,
+      "ticker": null,
+      "form": "10-Q/A",
+      "filed": "2013-09-23",
+      "accession": "0001477932-13-004287",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/946822/000147793213004287/aly_ex42.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/946822/000147793213004287/0001477932-13-004287-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2018-03-05",
+      "accession": "0001564590-18-004382",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459018004382/hifr-ex1016_618.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459018004382/0001564590-18-004382-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2016-01-04",
+      "accession": "0001193125-16-418865",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312516418865/d103764dex105.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312516418865/0001193125-16-418865-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2017-11-16",
+      "accession": "0001193125-17-344847",
+      "items": [
+        "1.01",
+        "2.01",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312517344847/d493307dex104.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312517344847/0001193125-17-344847-index.htm"
+    },
+    {
+      "company": "MGM Resorts International",
+      "cik": 789570,
+      "ticker": "MGM",
+      "form": "10-Q",
+      "filed": "2026-04-29",
+      "accession": "0000789570-26-000035",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/789570/000078957026000035/exhibit102-q12026.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/789570/000078957026000035/0000789570-26-000035-index.htm"
+    },
+    {
+      "company": "HENRY CO",
+      "cik": 46916,
+      "ticker": null,
+      "form": "10-Q",
+      "filed": "2003-11-14",
+      "accession": "0001104659-03-026525",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/46916/000110465903026525/a03-5365_1ex10d17.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/46916/000110465903026525/0001104659-03-026525-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2019-02-27",
+      "accession": "0001564590-19-004710",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459019004710/hifr-ex1023_823.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459019004710/0001564590-19-004710-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2016-03-03",
+      "accession": "0001564590-16-013933",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459016013933/hifr-ex109_338.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459016013933/0001564590-16-013933-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2018-03-05",
+      "accession": "0001564590-18-004382",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459018004382/hifr-ex1018_616.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459018004382/0001564590-18-004382-index.htm"
+    },
+    {
+      "company": "TELEFONICA S A",
+      "cik": 814052,
+      "ticker": "TELFY",
+      "form": "6-K",
+      "filed": "2020-07-30",
+      "accession": "0000814052-20-000100",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/814052/000081405220000100/presresults.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/814052/000081405220000100/0000814052-20-000100-index.htm"
+    },
+    {
+      "company": "CENTURY CASINOS INC /CO/",
+      "cik": 911147,
+      "ticker": "CNTY",
+      "form": "8-K",
+      "filed": "2022-12-05",
+      "accession": "0000911147-22-000071",
+      "items": [
+        "1.01",
+        "7.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/911147/000091114722000071/cnty-20221201xex10_1.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/911147/000091114722000071/0000911147-22-000071-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "S-11/A",
+      "filed": "2015-01-20",
+      "accession": "0001193125-15-013901",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312515013901/d724324dex108.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312515013901/0001193125-15-013901-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2016-03-03",
+      "accession": "0001564590-16-013933",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459016013933/hifr-ex107_337.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459016013933/0001564590-16-013933-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2019-01-07",
+      "accession": "0001193125-19-003782",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312519003782/d674241dex101.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312519003782/0001193125-19-003782-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2019-02-27",
+      "accession": "0001564590-19-004710",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459019004710/hifr-ex1021_878.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459019004710/0001564590-19-004710-index.htm"
+    },
+    {
+      "company": "NEPTUNE SOCIETY INC/FL",
+      "cik": 1098532,
+      "ticker": null,
+      "form": "10QSB",
+      "filed": "2005-08-26",
+      "accession": "0000912282-05-000572",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1098532/000091228205000572/ex10_56.txt",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1098532/000091228205000572/0000912282-05-000572-index.htm"
+    },
+    {
+      "company": "VEON Ltd.",
+      "cik": 1468091,
+      "ticker": "VEON",
+      "form": "6-K",
+      "filed": "2021-08-30",
+      "accession": "0001468091-21-000047",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1468091/000146809121000047/factbook2q2021final.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1468091/000146809121000047/0001468091-21-000047-index.htm"
+    },
+    {
+      "company": "MEDTOX SCIENTIFIC INC",
+      "cik": 739944,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2005-06-28",
+      "accession": "0000739944-05-000034",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/739944/000073994405000034/ex10-1062705.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/739944/000073994405000034/0000739944-05-000034-index.htm"
+    },
+    {
+      "company": "P&F INDUSTRIES INC",
+      "cik": 75340,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2011-11-28",
+      "accession": "0001144204-11-067135",
+      "items": [
+        "1.01",
+        "2.03",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/75340/000114420411067135/v241671_ex10-1.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/75340/000114420411067135/0001144204-11-067135-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2017-01-03",
+      "accession": "0001193125-17-000347",
+      "items": [
+        "1.01",
+        "8.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312517000347/d278375dex104.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312517000347/0001193125-17-000347-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2017-01-03",
+      "accession": "0001193125-17-000347",
+      "items": [
+        "1.01",
+        "8.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312517000347/d278375dex102.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312517000347/0001193125-17-000347-index.htm"
+    },
+    {
+      "company": "VEON Ltd.",
+      "cik": 1468091,
+      "ticker": "VEON",
+      "form": "6-K",
+      "filed": "2021-10-28",
+      "accession": "0001468091-21-000060",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1468091/000146809121000060/a3q21veonltdfactbook.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1468091/000146809121000060/0001468091-21-000060-index.htm"
+    },
+    {
+      "company": "ZAREBA SYSTEMS INC",
+      "cik": 104987,
+      "ticker": null,
+      "form": "10QSB",
+      "filed": "2006-05-12",
+      "accession": "0000950134-06-009725",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/104987/000095013406009725/c04625exv10w2.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/104987/000095013406009725/0000950134-06-009725-index.htm"
+    },
+    {
+      "company": "DIXIE GROUP INC",
+      "cik": 29332,
+      "ticker": "DXYN",
+      "form": "8-K",
+      "filed": "2004-11-12",
+      "accession": "0000029332-04-000042",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/29332/000002933204000042/ex4_1firstamendfleet111004.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/29332/000002933204000042/0000029332-04-000042-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2015-03-18",
+      "accession": "0001193125-15-097157",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312515097157/d889218dex109.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312515097157/0001193125-15-097157-index.htm"
+    },
+    {
+      "company": "MWI Veterinary Supply, Inc.",
+      "cik": 1323974,
+      "ticker": null,
+      "form": "S-1",
+      "filed": "2005-04-22",
+      "accession": "0001047469-05-011073",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1323974/000104746905011073/a2155923zex-10_3.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1323974/000104746905011073/0001047469-05-011073-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2019-02-27",
+      "accession": "0001564590-19-004710",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459019004710/hifr-ex1013_880.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459019004710/0001564590-19-004710-index.htm"
+    },
+    {
+      "company": "Liberty Capital Corp/NV",
+      "cik": 2057463,
+      "ticker": "GLIBK",
+      "form": "8-K",
+      "filed": "2026-11-12",
+      "accession": "0001104659-26-125416",
+      "items": [
+        "1.01",
+        "2.01",
+        "7.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/2057463/000110465926125416/tm2629388d1_ex2-2.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/2057463/000110465926125416/0001104659-26-125416-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2016-01-04",
+      "accession": "0001193125-16-418865",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312516418865/d103764dex103.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312516418865/0001193125-16-418865-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2017-02-28",
+      "accession": "0001564590-17-002840",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459017002840/hifr-ex1015_1223.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459017002840/0001564590-17-002840-index.htm"
+    },
+    {
+      "company": "PLDT Inc.",
+      "cik": 78150,
+      "ticker": "PHTCF",
+      "form": "6-K",
+      "filed": "2022-12-19",
+      "accession": "0001564590-22-039441",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/78150/000156459022039441/phi-ex991_6.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/78150/000156459022039441/0001564590-22-039441-index.htm"
+    },
+    {
+      "company": "TELEFONICA MOBILE INC",
+      "cik": 1127866,
+      "ticker": null,
+      "form": "6-K",
+      "filed": "2006-07-27",
+      "accession": "0001193125-06-154340",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1127866/000119312506154340/d6k.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1127866/000119312506154340/0001193125-06-154340-index.htm"
+    },
+    {
+      "company": "VEON Ltd.",
+      "cik": 1468091,
+      "ticker": "VEON",
+      "form": "6-K",
+      "filed": "2020-05-07",
+      "accession": "0001468091-20-000029",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1468091/000146809120000029/factbook1q2020final.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1468091/000146809120000029/0001468091-20-000029-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2018-01-05",
+      "accession": "0001193125-18-004433",
+      "items": [
+        "1.01",
+        "1.02",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312518004433/d517698dex104.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312518004433/0001193125-18-004433-index.htm"
+    },
+    {
+      "company": "VEON Ltd.",
+      "cik": 1468091,
+      "ticker": "VEON",
+      "form": "6-K",
+      "filed": "2020-08-06",
+      "accession": "0001468091-20-000048",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1468091/000146809120000048/factbook2q2020final.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1468091/000146809120000048/0001468091-20-000048-index.htm"
+    },
+    {
+      "company": "Aly Energy Services, Inc.",
+      "cik": 946822,
+      "ticker": null,
+      "form": "10-Q",
+      "filed": "2013-08-16",
+      "accession": "0001477932-13-003852",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/946822/000147793213003852/alye_ex42.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/946822/000147793213003852/0001477932-13-003852-index.htm"
+    },
+    {
+      "company": "PCCW LTD",
+      "cik": 842519,
+      "ticker": null,
+      "form": "20-F",
+      "filed": "2005-05-12",
+      "accession": "0000950103-05-001406",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/842519/000095010305001406/ex04ww.txt",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/842519/000095010305001406/0000950103-05-001406-index.htm"
+    },
+    {
+      "company": "VimpelCom Ltd.",
+      "cik": 1468091,
+      "ticker": "VEON",
+      "form": "6-K",
+      "filed": "2014-08-06",
+      "accession": "0001193125-14-298212",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1468091/000119312514298212/d771835d6k.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1468091/000119312514298212/0001193125-14-298212-index.htm"
+    },
+    {
+      "company": "DIXIE GROUP INC",
+      "cik": 29332,
+      "ticker": "DXYN",
+      "form": "8-K",
+      "filed": "2004-11-12",
+      "accession": "0000029332-04-000042",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/29332/000002933204000042/ex4_1firstamendfleet111004.pdf",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/29332/000002933204000042/0000029332-04-000042-index.htm"
+    },
+    {
+      "company": "BHP BILLITON LTD",
+      "cik": 811809,
+      "ticker": "BHPLF",
+      "form": "6-K",
+      "filed": "2002-01-11",
+      "accession": "0000811809-02-000019",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/811809/000081180902000019/profitsupp.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/811809/000081180902000019/0000811809-02-000019-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2018-01-05",
+      "accession": "0001193125-18-004433",
+      "items": [
+        "1.01",
+        "1.02",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312518004433/d517698dex102.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312518004433/0001193125-18-004433-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2019-01-07",
+      "accession": "0001193125-19-003782",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312519003782/d674241dex103.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312519003782/0001193125-19-003782-index.htm"
+    },
+    {
+      "company": "Fibria Celulose S.A.",
+      "cik": 1110649,
+      "ticker": null,
+      "form": "6-K",
+      "filed": "2016-10-31",
+      "accession": "0001104659-16-153098",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1110649/000110465916153098/a16-20741_16k.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1110649/000110465916153098/0001104659-16-153098-index.htm"
+    },
+    {
+      "company": "VimpelCom Ltd.",
+      "cik": 1468091,
+      "ticker": "VEON",
+      "form": "6-K",
+      "filed": "2015-05-14",
+      "accession": "0001193125-15-187136",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1468091/000119312515187136/d925799d6k.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1468091/000119312515187136/0001193125-15-187136-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2019-02-27",
+      "accession": "0001564590-19-004710",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459019004710/hifr-ex1019_879.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459019004710/0001564590-19-004710-index.htm"
+    },
+    {
+      "company": "TELEFONICA S A",
+      "cik": 814052,
+      "ticker": "TELFY",
+      "form": "6-K",
+      "filed": "2021-02-25",
+      "accession": "0000814052-21-000031",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/814052/000081405221000031/tef4q20.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/814052/000081405221000031/0000814052-21-000031-index.htm"
+    },
+    {
+      "company": "Fibria Celulose S.A.",
+      "cik": 1110649,
+      "ticker": null,
+      "form": "6-K",
+      "filed": "2016-07-25",
+      "accession": "0001104659-16-133987",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1110649/000110465916133987/a16-15402_16k.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1110649/000110465916133987/0001104659-16-133987-index.htm"
+    },
+    {
+      "company": "NORTECH SYSTEMS INC",
+      "cik": 722313,
+      "ticker": "NSYS",
+      "form": "8-K",
+      "filed": "2014-05-21",
+      "accession": "0001104659-14-040726",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/722313/000110465914040726/a14-13266_1ex10d11.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/722313/000110465914040726/0001104659-14-040726-index.htm"
+    },
+    {
+      "company": "KINDER MORGAN ENERGY PARTNERS L P",
+      "cik": 888228,
+      "ticker": null,
+      "form": "SC 13E3",
+      "filed": "2014-08-27",
+      "accession": "0001104659-14-063466",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/888228/000110465914063466/a14-19543_1ex99dc7.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/888228/000110465914063466/0001104659-14-063466-index.htm"
+    },
+    {
+      "company": "NEPTUNE SOCIETY INC/FL",
+      "cik": 1098532,
+      "ticker": null,
+      "form": "10QSB",
+      "filed": "2004-05-21",
+      "accession": "0000912282-04-000299",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1098532/000091228204000299/ex10_61.txt",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1098532/000091228204000299/0000912282-04-000299-index.htm"
+    },
+    {
+      "company": "CAPSTONE TURBINE Corp",
+      "cik": 1009759,
+      "ticker": "CEPL",
+      "form": "8-K",
+      "filed": "2014-06-10",
+      "accession": "0001104659-14-045130",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1009759/000110465914045130/a14-15158_1ex10d27.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1009759/000110465914045130/0001104659-14-045130-index.htm"
+    },
+    {
+      "company": "VEON Ltd.",
+      "cik": 1468091,
+      "ticker": "VEON",
+      "form": "6-K",
+      "filed": "2020-10-29",
+      "accession": "0001468091-20-000062",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1468091/000146809120000062/factbook3q2020_final.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1468091/000146809120000062/0001468091-20-000062-index.htm"
+    },
+    {
+      "company": "FIBERMARK INC",
+      "cik": 887591,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2003-03-31",
+      "accession": "0001104659-03-005518",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/887591/000110465903005518/j8396_ex10d47.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/887591/000110465903005518/0001104659-03-005518-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "S-11/A",
+      "filed": "2015-01-20",
+      "accession": "0001193125-15-013901",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312515013901/d724324dex1010.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312515013901/0001193125-15-013901-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2017-11-16",
+      "accession": "0001193125-17-344847",
+      "items": [
+        "1.01",
+        "2.01",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312517344847/d493307dex103.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312517344847/0001193125-17-344847-index.htm"
+    },
+    {
+      "company": "Vertex Energy Inc.",
+      "cik": 890447,
+      "ticker": null,
+      "form": "10-Q",
+      "filed": "2020-08-11",
+      "accession": "0001628280-20-012381",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/890447/000162828020012381/encinavertex-fifthamen.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/890447/000162828020012381/0001628280-20-012381-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2016-01-04",
+      "accession": "0001193125-16-418865",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312516418865/d103764dex102.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312516418865/0001193125-16-418865-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2016-03-03",
+      "accession": "0001564590-16-013933",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459016013933/hifr-ex1013_339.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000156459016013933/0001564590-16-013933-index.htm"
+    },
+    {
+      "company": "Kodiak Oil & Gas Corp",
+      "cik": 1322866,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2012-12-20",
+      "accession": "0001104659-12-085444",
+      "items": [
+        "7.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1322866/000110465912085444/a12-29851_1ex99d1.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1322866/000110465912085444/0001104659-12-085444-index.htm"
+    },
+    {
+      "company": "VEON Ltd.",
+      "cik": 1468091,
+      "ticker": "VEON",
+      "form": "6-K",
+      "filed": "2021-04-29",
+      "accession": "0001468091-21-000027",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1468091/000146809121000027/veon1q21factbook-final.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1468091/000146809121000027/0001468091-21-000027-index.htm"
+    },
+    {
+      "company": "CLARION TECHNOLOGIES INC/DE/",
+      "cik": 835409,
+      "ticker": null,
+      "form": "10-Q",
+      "filed": "2004-08-10",
+      "accession": "0000926044-04-000447",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/835409/000092604404000447/clarion10q-ex10bb_062604.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/835409/000092604404000447/0000926044-04-000447-index.htm"
+    },
+    {
+      "company": "RIO TINTO LTD",
+      "cik": 887028,
+      "ticker": "RTNTF",
+      "form": "SC14D9C",
+      "filed": "2008-02-13",
+      "accession": "0001156973-08-000179",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/887028/000115697308000179/u54847exv99w2.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/887028/000115697308000179/0001156973-08-000179-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2016-01-04",
+      "accession": "0001193125-16-418865",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312516418865/d103764dex104.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312516418865/0001193125-16-418865-index.htm"
+    },
+    {
+      "company": "El Paso Pipeline Partners, L.P.",
+      "cik": 1410838,
+      "ticker": null,
+      "form": "SC 13E3",
+      "filed": "2014-08-27",
+      "accession": "0001104659-14-063465",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1410838/000110465914063465/a14-19551_1ex99dc9.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1410838/000110465914063465/0001104659-14-063465-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2015-03-18",
+      "accession": "0001193125-15-097157",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312515097157/d889218dex107.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312515097157/0001193125-15-097157-index.htm"
+    },
+    {
+      "company": "Revel AC, Inc.",
+      "cik": 1551510,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2013-02-19",
+      "accession": "0001193125-13-065449",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1551510/000119312513065449/d486891dex101.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1551510/000119312513065449/0001193125-13-065449-index.htm"
+    },
+    {
+      "company": "CLARION TECHNOLOGIES INC/DE/",
+      "cik": 835409,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2005-03-25",
+      "accession": "0000926044-05-000146",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/835409/000092604405000146/clarion10k-ex10g_123104.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/835409/000092604405000146/0000926044-05-000146-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2019-01-07",
+      "accession": "0001193125-19-003782",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312519003782/d674241dex104.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312519003782/0001193125-19-003782-index.htm"
+    },
+    {
+      "company": "RACKSPACE HOSTING, INC.",
+      "cik": 1107694,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2009-03-02",
+      "accession": "0001193125-09-042764",
+      "items": [
+        "7.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1107694/000119312509042764/dex991.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1107694/000119312509042764/0001193125-09-042764-index.htm"
+    },
+    {
+      "company": "TELEFONICA S A",
+      "cik": 814052,
+      "ticker": "TELFY",
+      "form": "6-K",
+      "filed": "2024-05-09",
+      "accession": "0000814052-24-000074",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/814052/000081405224000074/tefres1q24.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/814052/000081405224000074/0000814052-24-000074-index.htm"
+    },
+    {
+      "company": "Revel AC, Inc.",
+      "cik": 1551510,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2013-03-06",
+      "accession": "0001193125-13-094077",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1551510/000119312513094077/d495495dex101.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1551510/000119312513094077/0001193125-13-094077-index.htm"
+    },
+    {
+      "company": "PARALLEL PETROLEUM CORP",
+      "cik": 750561,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2009-02-12",
+      "accession": "0001362310-09-001827",
+      "items": [
+        "7.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/750561/000136231009001827/c80954exv99w1.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/750561/000136231009001827/0001362310-09-001827-index.htm"
+    },
+    {
+      "company": "ACT TELECONFERENCING INC",
+      "cik": 918709,
+      "ticker": null,
+      "form": "S-3",
+      "filed": "2003-12-31",
+      "accession": "0001193125-03-100656",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/918709/000119312503100656/dex42.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/918709/000119312503100656/0001193125-03-100656-index.htm"
+    },
+    {
+      "company": "XL Generation International",
+      "cik": 1290506,
+      "ticker": null,
+      "form": "SC 13D",
+      "filed": "2005-11-21",
+      "accession": "0001144204-05-037016",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1290506/000114420405037016/v029922_sc13d.txt",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1290506/000114420405037016/0001144204-05-037016-index.htm"
+    },
+    {
+      "company": "Apria, Inc.",
+      "cik": 1735803,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2021-05-13",
+      "accession": "0001558370-21-007072",
+      "items": [
+        "2.02",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1735803/000155837021007072/tmb-20210513xex99d1.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1735803/000155837021007072/0001558370-21-007072-index.htm"
+    },
+    {
+      "company": "VEON Ltd.",
+      "cik": 1468091,
+      "ticker": "VEON",
+      "form": "6-K",
+      "filed": "2018-05-14",
+      "accession": "0001193125-18-161709",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1468091/000119312518161709/d585099d6k.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1468091/000119312518161709/0001193125-18-161709-index.htm"
+    },
+    {
+      "company": "RIO TINTO LTD",
+      "cik": 887028,
+      "ticker": "RTNTF",
+      "form": "6-K",
+      "filed": "2008-03-07",
+      "accession": "0000950123-08-002673",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/887028/000095012308002673/u55099exv99w11.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/887028/000095012308002673/0000950123-08-002673-index.htm"
+    },
+    {
+      "company": "BLACK WARRIOR WIRELINE CORP",
+      "cik": 839871,
+      "ticker": null,
+      "form": "10-K",
+      "filed": "2003-04-16",
+      "accession": "0001005150-03-000800",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/839871/000100515003000800/ex10-3712.txt",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/839871/000100515003000800/0001005150-03-000800-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2017-11-16",
+      "accession": "0001193125-17-344847",
+      "items": [
+        "1.01",
+        "2.01",
+        "7.01",
+        "8.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312517344847/d493307dex102.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312517344847/0001193125-17-344847-index.htm"
+    },
+    {
+      "company": "VimpelCom Ltd.",
+      "cik": 1468091,
+      "ticker": "VEON",
+      "form": "6-K",
+      "filed": "2016-02-17",
+      "accession": "0001193125-16-466387",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1468091/000119312516466387/d135001d6k.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1468091/000119312516466387/0001193125-16-466387-index.htm"
+    },
+    {
+      "company": "NEPTUNE SOCIETY INC/FL",
+      "cik": 1098532,
+      "ticker": null,
+      "form": "10QSB",
+      "filed": "2003-08-19",
+      "accession": "0000912282-03-000421",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1098532/000091228203000421/ex10_53.txt",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1098532/000091228203000421/0000912282-03-000421-index.htm"
+    },
+    {
+      "company": "OUTFRONT Media Inc.",
+      "cik": 1579877,
+      "ticker": "OUT",
+      "form": "8-K",
+      "filed": "2021-08-04",
+      "accession": "0001579877-21-000070",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1579877/000157987721000070/a101mtaadvertisingletterag.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1579877/000157987721000070/0001579877-21-000070-index.htm"
+    },
+    {
+      "company": "InfraREIT, Inc.",
+      "cik": 1506401,
+      "ticker": null,
+      "form": "8-K",
+      "filed": "2019-01-07",
+      "accession": "0001193125-19-003782",
+      "items": [
+        "1.01",
+        "9.01"
+      ],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312519003782/d674241dex102.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1506401/000119312519003782/0001193125-19-003782-index.htm"
+    },
+    {
+      "company": "TELEFONICA S A",
+      "cik": 814052,
+      "ticker": "TELFY",
+      "form": "6-K",
+      "filed": "2020-07-30",
+      "accession": "0000814052-20-000101",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/814052/000081405220000101/presresults.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/814052/000081405220000101/0000814052-20-000101-index.htm"
+    },
+    {
+      "company": "VimpelCom Ltd.",
+      "cik": 1468091,
+      "ticker": "VEON",
+      "form": "6-K",
+      "filed": "2017-02-27",
+      "accession": "0001193125-17-058677",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1468091/000119312517058677/d338538d6k.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1468091/000119312517058677/0001193125-17-058677-index.htm"
+    },
+    {
+      "company": "TELEFONICA S A",
+      "cik": 814052,
+      "ticker": "TELFY",
+      "form": "6-K",
+      "filed": "2021-02-25",
+      "accession": "0000814052-21-000032",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/814052/000081405221000032/tefpres4q20.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/814052/000081405221000032/0000814052-21-000032-index.htm"
+    },
+    {
+      "company": "SinoTech Energy Ltd",
+      "cik": 1502505,
+      "ticker": null,
+      "form": "F-1",
+      "filed": "2010-10-12",
+      "accession": "0001047469-10-008539",
+      "items": [],
+      "snippet": "",
+      "doc_url": "https://www.sec.gov/Archives/edgar/data/1502505/000104746910008539/a2199241zex-10_47.htm",
+      "filing_index_url": "https://www.sec.gov/Archives/edgar/data/1502505/000104746910008539/0001047469-10-008539-index.htm"
     }
   ],
-  "ingest_errors": {
-    "PEP": "FMP refused earning-call-transcript-dates (402): Restricted Endpoint: This endpoint is not available under your current subscription please visit our subscription page to upgrade your plan at https://financialmodelingprep.com/"
-  }
+  "transcripts": [],
+  "latest_calls": []
 }
