@@ -72,6 +72,14 @@ def _extract_tickers(text: str, known_tickers: set[str] | None) -> tuple[list[st
     return tickers, " ".join(remaining_words)
 
 
+def _strip_stopwords(text: str) -> str:
+    """Drop connective/intent filler words (for, and, most recent, earnings calls, ...) that
+    carry no search value once tickers/forms/dates are already pulled out -- otherwise they leak
+    into the free-text phrase handed to EDGAR full-text search or the transcript FTS query."""
+    kept = [w for w in text.split() if w.strip(",.;:").upper() not in _STOPWORDS]
+    return " ".join(kept)
+
+
 def _extract_forms(text: str) -> tuple[list[str], str]:
     forms: list[str] = []
     remaining = []
@@ -93,7 +101,7 @@ def parse(text: str, known_tickers: set[str] | None = None) -> dict:
     remaining = dates["text"]
     tickers, remaining = _extract_tickers(remaining, known_tickers)
     forms, remaining = _extract_forms(remaining)
-    remaining = remaining.strip()
+    remaining = _strip_stopwords(remaining).strip()
 
     has_latest = bool(_LATEST_WORDS.search(text))
     has_call_word = bool(_CALL_WORDS.search(text))
